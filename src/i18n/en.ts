@@ -13,14 +13,23 @@ export const home = {
   languageToggleLabel: "Change language",
   brandMark: "G",
   categories: [
-    { label: "Frontend", href: "#front-end" },
-    { label: "Backend", href: "#backend" },
-    { label: "Infra", href: "#infra" },
-    { label: "AI", href: "#ai" },
-    { label: "Logs", href: "#logs" },
+    { label: "All", href: "/en/posts/" },
+    { label: "Frontend", href: "/en/posts/front-end/" },
+    { label: "Backend", href: "/en/posts/backend/" },
+    { label: "Infra", href: "/en/posts/infra/" },
+    { label: "AI", href: "/en/posts/ai/" },
+    { label: "Logs", href: "/en/posts/logs/" },
   ],
   directActions: {
     github: "GitHub",
+  },
+  headerToggle: {
+    collapseLabel: "Collapse",
+    expandLabel: "Expand",
+  },
+  menu: {
+    buttonLabel: "Menu",
+    href: "/en/posts/",
   },
   hero: {
     kicker: "Public notes for building, debugging, and shipping.",
@@ -40,4 +49,30 @@ export const home = {
       download: "gsgh3016-portfolio.md",
     },
   ],
+  posts: {
+    indexTitle: "Posts",
+    indexDescription: "All published posts from Kang Gamchan's tech blog.",
+    recentTitle: "Recent Posts",
+    tagsLabel: "Tags",
+    metadataLabel: "Post metadata",
+    tocTitle: "Table of Contents",
+    sort: {
+      ariaLabel: "Post sorting",
+      label: "Sort",
+      latest: "Latest",
+      oldest: "Oldest",
+    },
+    emptyAll: {
+      title: "No published posts yet.",
+      description: "Add a non-draft MDX post and it will appear here automatically.",
+    },
+    emptyMenu: {
+      title: "No published posts in this menu yet.",
+      codeSuffix: " to make a post appear here automatically.",
+    },
+    menuPageTitleSuffix: " Posts",
+    menuDescriptionPrefix: "Posts in the ",
+    menuDescriptionSuffix: " menu on Kang Gamchan's tech blog.",
+    menuListLabelSuffix: " post list",
+  },
 } as const;

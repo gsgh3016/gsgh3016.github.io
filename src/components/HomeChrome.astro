@@ -1,4 +1,6 @@
 ---
+import SiteHeader from "./SiteHeader.astro";
+
 interface NavigationItem {
   label: string;
   href: string;
@@ -30,6 +32,14 @@ interface HomeCopy {
   directActions: {
     github: string;
   };
+  headerToggle: {
+    collapseLabel: string;
+    expandLabel: string;
+  };
+  menu: {
+    buttonLabel: string;
+    href: string;
+  };
   hero: {
     kicker: string;
     title: readonly string[];
@@ -46,46 +56,9 @@ interface Props {
 }
 
 const { activeLocale, home, localeOptions } = Astro.props;
-const currentLocaleIndex = Math.max(
-  0,
-  localeOptions.findIndex((option) => option.locale === activeLocale),
-);
-const currentLocale = localeOptions[currentLocaleIndex];
 ---
 
-<a class="skip-link" href="#main">{home.skipLink}</a>
-
-<header class="site-header" aria-label={home.headerLabel}>
-  <a class="brand-link" href={home.homeHref} aria-label={home.homeLabel}>
-    <span class="brand-mark" aria-hidden="true">{home.brandMark}</span>
-  </a>
-
-  <nav class="category-nav" aria-label={home.categoryNavLabel}>
-    {home.categories.map((category) => <a href={category.href}>{category.label}</a>)}
-  </nav>
-
-  <div class="direct-actions" aria-label={home.directActionsLabel}>
-    <button
-      class="locale-toggle"
-      type="button"
-      aria-label={home.languageToggleLabel}
-      title={home.languageToggleLabel}
-      data-current-locale={activeLocale}
-      data-locale-options={JSON.stringify(localeOptions)}
-      data-locale-toggle
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8.5"></circle>
-        <path d="M3.5 12h17"></path>
-        <path d="M12 3.5c2.4 2.3 3.7 5.2 3.7 8.5s-1.3 6.2-3.7 8.5c-2.4-2.3-3.7-5.2-3.7-8.5s1.3-6.2 3.7-8.5Z"></path>
-      </svg>
-      <span>{currentLocale.shortLabel}</span>
-    </button>
-    <a href="https://github.com/gsgh3016" target="_blank" rel="noreferrer">
-      {home.directActions.github}
-    </a>
-  </div>
-</header>
+<SiteHeader home={home} activeLocale={activeLocale} localeOptions={localeOptions} />
 
 <main id="main">
   <section class="hero-stage" aria-labelledby="home-title" data-ripple-surface>
@@ -118,37 +91,9 @@ const currentLocale = localeOptions[currentLocaleIndex];
 
 <script>
   const heroStage = document.querySelector("[data-ripple-surface]");
-  const localeToggle = document.querySelector("[data-locale-toggle]");
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const interactiveSelector =
     "a, button, input, textarea, select, label, summary, [role='button'], [data-no-ripple]";
-
-  let lang = document.documentElement.dataset.lang || document.documentElement.lang || "ko";
-
-  localeToggle?.addEventListener("click", () => {
-    if (!(localeToggle instanceof HTMLElement)) {
-      return;
-    }
-
-    const localeOptions = JSON.parse(localeToggle.dataset.localeOptions ?? "[]") as Array<{
-      locale: string;
-      path: string;
-    }>;
-
-    if (localeOptions.length === 0) {
-      return;
-    }
-
-    const currentIndex = Math.max(
-      0,
-      localeOptions.findIndex((option) => option.locale === lang),
-    );
-    const nextLocale = localeOptions[(currentIndex + 1) % localeOptions.length];
-    lang = nextLocale.locale;
-    document.documentElement.dataset.lang = lang;
-    window.localStorage.setItem("lang", lang);
-    window.location.assign(nextLocale.path);
-  });
 
   heroStage?.addEventListener("pointerdown", (event) => {
     const pointerEvent = event as PointerEvent;

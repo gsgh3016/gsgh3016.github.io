@@ -1,0 +1,53 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import {
+  defaultLocale,
+  formatPostCount,
+  getHomeCopy,
+  type Locale,
+} from "../i18n";
+import { getPublishedPosts, type PublishedPost } from "../lib/posts";
+import PostCardList from "./PostCardList.astro";
+import PostSortControl from "./PostSortControl.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const copy = getHomeCopy(locale);
+const postsCopy = copy.posts;
+const allMenuLabel = copy.categories[0]?.label ?? postsCopy.indexTitle;
+const posts: PublishedPost[] = await getPublishedPosts({ locale });
+---
+
+<BlogLayout
+  title={`${allMenuLabel}${postsCopy.menuPageTitleSuffix}`}
+  description={postsCopy.indexDescription}
+  bodyClass="listing-page"
+  locale={locale}
+>
+  <main id="main" class="listing-shell">
+    <header class="listing-hero listing-hero--with-actions">
+      <h1>{allMenuLabel}</h1>
+      <div class="section-actions">
+        <span>{formatPostCount(locale, posts.length)}</span>
+        <PostSortControl copy={postsCopy.sort} />
+      </div>
+    </header>
+
+    <section
+      class="post-list-section post-list-section--menu"
+      aria-label={`${allMenuLabel}${postsCopy.menuListLabelSuffix}`}
+    >
+      <PostCardList
+        posts={posts}
+        locale={locale}
+        tagsLabel={postsCopy.tagsLabel}
+        labelMode="menu"
+        emptyTitle={postsCopy.emptyAll.title}
+        emptyDescription={postsCopy.emptyAll.description}
+      />
+    </section>
+  </main>
+</BlogLayout>

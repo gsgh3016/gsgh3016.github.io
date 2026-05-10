@@ -1,0 +1,55 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import {
+  defaultLocale,
+  getHomeCopy,
+  getLocaleOptionsForPath,
+  type Locale,
+} from "../i18n";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  locale?: Locale;
+}
+
+const { title, description, bodyClass = "", locale = defaultLocale } = Astro.props;
+const home = getHomeCopy(locale);
+const pageLocaleOptions = getLocaleOptionsForPath(Astro.url.pathname);
+const pageTitle = title.includes(home.pageTitle) ? title : `${title} | ${home.pageTitle}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://gsgh3016.github.io");
+const alternateBaseUrl = Astro.site ?? "https://gsgh3016.github.io";
+---
+
+<!doctype html>
+<html lang={locale} data-lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      pageLocaleOptions.map((option) => (
+        <link
+          rel="alternate"
+          hreflang={option.locale}
+          href={new URL(option.path, alternateBaseUrl)}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(pageLocaleOptions[0].path, alternateBaseUrl)}
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body class={bodyClass}>
+    <SiteHeader home={home} activeLocale={locale} localeOptions={pageLocaleOptions} />
+
+    <slot />
+  </body>
+</html>

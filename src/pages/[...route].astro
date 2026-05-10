@@ -1,0 +1,59 @@
+---
+import HomePageView from "../components/HomePageView.astro";
+import PostDetailView from "../components/PostDetailView.astro";
+import PostIndexView from "../components/PostIndexView.astro";
+import PostMenuView from "../components/PostMenuView.astro";
+import { defaultLocale, isLocale, type Locale } from "../i18n";
+import { postMenus, type PostMenu } from "../lib/post-menus";
+import { getPublishedPosts, type PublishedPost } from "../lib/posts";
+
+type PageView = "home" | "post-index" | "post-menu" | "post-detail";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts({ locale: "en" });
+
+  return [
+    { params: { route: undefined }, props: { pageLocale: defaultLocale, view: "home" } },
+    { params: { route: "en" }, props: { pageLocale: "en", view: "home" } },
+    { params: { route: "en/posts" }, props: { pageLocale: "en", view: "post-index" } },
+    ...postMenus.map((menu) => ({
+      params: { route: `en/posts/${menu.slug}` },
+      props: { pageLocale: "en", view: "post-menu", menu },
+    })),
+    ...posts.map((post) => ({
+      params: { route: `en/posts/${post.routeSlug}` },
+      props: { pageLocale: "en", view: "post-detail", post },
+    })),
+  ];
+}
+
+interface Props {
+  pageLocale: Locale;
+  view: PageView;
+  menu?: PostMenu;
+  post?: PublishedPost;
+}
+
+const { pageLocale, view, menu, post } = Astro.props;
+const activeLocale = isLocale(pageLocale) ? pageLocale : defaultLocale;
+---
+
+{
+  view === "home" && <HomePageView locale={activeLocale} />
+}
+
+{
+  view === "post-index" && <PostIndexView locale={activeLocale} />
+}
+
+{
+  view === "post-menu" && menu && (
+    <PostMenuView locale={activeLocale} menu={menu} />
+  )
+}
+
+{
+  view === "post-detail" && post && (
+    <PostDetailView locale={activeLocale} post={post} />
+  )
+}

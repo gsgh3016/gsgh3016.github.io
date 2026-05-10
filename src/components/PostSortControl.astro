@@ -1,0 +1,73 @@
+---
+interface Props {
+  copy: {
+    ariaLabel: string;
+    label: string;
+    latest: string;
+    oldest: string;
+  };
+}
+
+const { copy } = Astro.props;
+---
+
+<div class="post-sort" aria-label={copy.ariaLabel} data-post-sort>
+  <span>{copy.label}</span>
+  <button type="button" data-sort-direction="desc" aria-pressed="true">
+    {copy.latest}
+  </button>
+  <button type="button" data-sort-direction="asc" aria-pressed="false">
+    {copy.oldest}
+  </button>
+</div>
+
+<script>
+  const sortRoots = document.querySelectorAll("[data-post-sort]");
+
+  function applyPostSort(root: Element, direction: string) {
+    const list = document.querySelector("[data-post-list]");
+    if (!(list instanceof HTMLOListElement)) {
+      return;
+    }
+
+    const items = Array.from(list.querySelectorAll(":scope > li"));
+    const directionMultiplier = direction === "asc" ? 1 : -1;
+
+    items
+      .sort((left, right) => {
+        const leftDate = Date.parse(left.getAttribute("data-post-date") ?? "");
+        const rightDate = Date.parse(right.getAttribute("data-post-date") ?? "");
+
+        if (Number.isNaN(leftDate) || Number.isNaN(rightDate)) {
+          return 0;
+        }
+
+        return (leftDate - rightDate) * directionMultiplier;
+      })
+      .forEach((item) => list.append(item));
+
+    root.querySelectorAll("[data-sort-direction]").forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.getAttribute("data-sort-direction") === direction),
+      );
+    });
+  }
+
+  sortRoots.forEach((root) => {
+    root.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) {
+        return;
+      }
+
+      const button = event.target.closest("[data-sort-direction]");
+      const direction = button?.getAttribute("data-sort-direction");
+
+      if (!direction) {
+        return;
+      }
+
+      applyPostSort(root, direction);
+    });
+  });
+</script>

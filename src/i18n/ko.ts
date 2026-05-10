@@ -13,14 +13,23 @@ export const home = {
   languageToggleLabel: "언어 변경",
   brandMark: "G",
   categories: [
-    { label: "프론트", href: "#front-end" },
-    { label: "백엔드", href: "#backend" },
-    { label: "인프라", href: "#infra" },
-    { label: "AI", href: "#ai" },
-    { label: "로그", href: "#logs" },
+    { label: "전체", href: "/posts/" },
+    { label: "프론트", href: "/posts/front-end/" },
+    { label: "백엔드", href: "/posts/backend/" },
+    { label: "인프라", href: "/posts/infra/" },
+    { label: "AI", href: "/posts/ai/" },
+    { label: "로그", href: "/posts/logs/" },
   ],
   directActions: {
     github: "GitHub",
+  },
+  headerToggle: {
+    collapseLabel: "접기",
+    expandLabel: "펼치기",
+  },
+  menu: {
+    buttonLabel: "메뉴",
+    href: "/posts/",
   },
   hero: {
     kicker: "Public notes for building, debugging, and shipping.",
@@ -41,4 +50,30 @@ export const home = {
       download: "gsgh3016-portfolio.md",
     },
   ],
+  posts: {
+    indexTitle: "글 목록",
+    indexDescription: "강감찬 기술 블로그의 전체 게시물 목록입니다.",
+    recentTitle: "최근 게시물",
+    tagsLabel: "태그",
+    metadataLabel: "게시물 메타데이터",
+    tocTitle: "목차",
+    sort: {
+      ariaLabel: "게시물 정렬",
+      label: "정렬",
+      latest: "최신 순",
+      oldest: "오래된 순",
+    },
+    emptyAll: {
+      title: "아직 공개된 글이 없습니다.",
+      description: "draft가 아닌 MDX 글을 추가하면 이 목록에 자동으로 표시됩니다.",
+    },
+    emptyMenu: {
+      title: "이 메뉴에는 아직 공개된 글이 없습니다.",
+      codeSuffix: " 형식으로 글 폴더를 추가하면 자동으로 나타납니다.",
+    },
+    menuPageTitleSuffix: " 글",
+    menuDescriptionPrefix: "강감찬 기술 블로그의 ",
+    menuDescriptionSuffix: " 메뉴 게시물 목록입니다.",
+    menuListLabelSuffix: " 게시물 목록",
+  },
 } as const;

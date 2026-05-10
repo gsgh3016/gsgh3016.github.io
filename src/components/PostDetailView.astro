@@ -1,0 +1,72 @@
+---
+import { render } from "astro:content";
+
+import BlogLayout from "../layouts/BlogLayout.astro";
+import { defaultLocale, getHomeCopy, type Locale } from "../i18n";
+import {
+  getLocalizedPostEntry,
+  getLocalizedPostMeta,
+  type PublishedPost,
+} from "../lib/posts";
+
+interface ArticleHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  locale?: Locale;
+  post: PublishedPost;
+}
+
+const { locale = defaultLocale, post } = Astro.props;
+const copy = getHomeCopy(locale);
+const postsCopy = copy.posts;
+const localizedEntry = getLocalizedPostEntry(post, locale);
+const postMeta = getLocalizedPostMeta(post, locale);
+const { Content, headings } = await render(localizedEntry);
+---
+
+<BlogLayout
+  title={postMeta.title}
+  description={postMeta.summary}
+  bodyClass="post-detail-page"
+  locale={locale}
+>
+  <main id="main" class="article-shell">
+    <article class="article-frame">
+      <header class="article-hero">
+        <h1>{postMeta.title}</h1>
+        <div class="article-meta" aria-label={postsCopy.metadataLabel}>
+          <time datetime={localizedEntry.data.date.toISOString()}>
+            {postMeta.formattedDate}
+          </time>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        {
+          headings.length > 0 && (
+            <aside class="article-toc" aria-labelledby="toc-title">
+              <h2 id="toc-title">{postsCopy.tocTitle}</h2>
+              <ol>
+                {headings
+                  .filter((heading: ArticleHeading) => heading.depth <= 3)
+                  .map((heading: ArticleHeading) => (
+                    <li class={`depth-${heading.depth}`}>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+              </ol>
+            </aside>
+          )
+        }
+
+        <div class="article-body" lang={localizedEntry.data.contentLocale}>
+          <Content />
+        </div>
+      </div>
+    </article>
+  </main>
+</BlogLayout>

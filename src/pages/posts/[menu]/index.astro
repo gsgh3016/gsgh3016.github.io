@@ -1,0 +1,20 @@
+---
+import PostMenuView from "../../../components/PostMenuView.astro";
+import { defaultLocale } from "../../../i18n";
+import { postMenus, type PostMenu } from "../../../lib/post-menus";
+
+export function getStaticPaths() {
+  return postMenus.map((menu) => ({
+    params: { menu: menu.slug },
+    props: { menu },
+  }));
+}
+
+interface Props {
+  menu: PostMenu;
+}
+
+const { menu } = Astro.props;
+---
+
+<PostMenuView locale={defaultLocale} menu={menu} />

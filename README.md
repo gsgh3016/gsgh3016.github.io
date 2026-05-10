@@ -73,7 +73,12 @@ rg -n "[ \t]+$" README.md AGENTS.md DESIGN.md .codex .memory
 
 새 글이나 MDX 콘텐츠를 추가할 때 확인할 항목:
 
+- 게시물 원본은 레포 최상위 `posts/<menu>/<YYMMDD>-<slug>/main.mdx`에 둔다.
+- 영어 번역 본문은 같은 글 폴더 안의 `main-en.mdx`에 둔다.
+- 이미지, 음악, 다운로드 파일은 해당 글 폴더 안의 `images/`, `audio/`, `files/` 등에 함께 둔다.
+- `<menu>` 값은 `src/lib/post-menus.ts`에 등록된 메뉴 slug와 일치해야 한다.
 - 제목, 날짜, 요약, 태그가 frontmatter schema를 통과한다.
+- `main.mdx`의 `date`는 `YYYY-MM-DDTHH:mm:ss+09:00` 형식으로 시, 분, 초까지 적고, 날짜는 글 폴더 앞 6자리 `YYMMDD`와 일치한다.
 - 초안 글은 공개 목록에 노출되지 않는다.
 - 코드 블록이 모바일 화면을 깨뜨리지 않는다.
 - 이미지와 내부 링크가 GitHub Pages 배포 경로에서도 깨지지 않는다.

@@ -1,0 +1,77 @@
+---
+import { type Locale } from "../i18n";
+import {
+  getLocalizedPostMeta,
+  getPostUrl,
+  type PublishedPost,
+} from "../lib/posts";
+
+interface Props {
+  posts: PublishedPost[];
+  locale: Locale;
+  tagsLabel: string;
+  labelMode: "menu" | "tag";
+  emptyTitle: string;
+  emptyDescription?: string;
+  emptyCode?: string;
+  emptyCodeSuffix?: string;
+}
+
+const {
+  posts,
+  locale,
+  tagsLabel,
+  labelMode,
+  emptyTitle,
+  emptyDescription,
+  emptyCode,
+  emptyCodeSuffix,
+} = Astro.props;
+---
+
+{
+  posts.length > 0 ? (
+    <ol class="post-card-list" data-post-list>
+      {posts.map((post: PublishedPost) => {
+        const postMeta = getLocalizedPostMeta(post, locale);
+        const eyebrow = labelMode === "menu" ? postMeta.menuLabel : postMeta.firstTag;
+
+        return (
+          <li data-post-date={post.entry.data.date.toISOString()}>
+            <a class="post-card" href={getPostUrl(post, locale)}>
+              <div class="post-card-date">
+                <time datetime={post.entry.data.date.toISOString()}>
+                  {postMeta.compactDate}
+                </time>
+              </div>
+              <div class="post-card-copy">
+                <span>{eyebrow}</span>
+                <h3>{postMeta.title}</h3>
+                <p>{postMeta.summary}</p>
+                <ul aria-label={tagsLabel}>
+                  {postMeta.tags.map((tag: string) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <div class="empty-panel">
+      <h2>{emptyTitle}</h2>
+      {
+        emptyCode ? (
+          <p>
+            <code>{emptyCode}</code>
+            {emptyCodeSuffix}
+          </p>
+        ) : (
+          <p>{emptyDescription}</p>
+        )
+      }
+    </div>
+  )
+}
