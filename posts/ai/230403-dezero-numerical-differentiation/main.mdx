@@ -1,0 +1,168 @@
+---
+title: "[스터디 내용 정리] step04. 수치 미분"
+summary: "딥러닝 기초와 수치 미분"
+date: "2023-04-03T15:58:41+09:00"
+menu: "ai"
+tags: ["ML/DL","스터디"]
+contentLocale: ko
+draft: false
+---
+
+import figure1 from "./images/01.png";
+
+# 1. 미분과 수치 미분
+미분 계수의 정의는 다음과 같다.
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f'(&#123;x&#125;) = &#92;displaystyle&#92;lim&#95;&#123;h&#92;to 0&#125;&#123;f(&#123;x+h&#125;) - f(&#123;x&#125;)&#92;over h&#125;</annotation></semantics></math>
+
+이를 프로그램으로 구현한다면 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder></mstyle></mrow><annotation encoding="application/x-tex">&#92;displaystyle&#92;lim&#95;&#123;h&#92;to 0&#125;</annotation></semantics></math> 부분이 문제가 생긴다.
+수치적(numerical)으로 구현하면 일부 문제가 해결된다.
+
+# 2. 수치 미분 구현
+수치 미분에는 forward difference와 central difference가 있다.
+
+forward difference는 구하려는 포인트부터 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">&#92;epsilon</annotation></semantics></math> 만큼 앞에 있는 지점과 기울기로 미분계수를 구한다.
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≃</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>+</mo><mi>ϵ</mi></mrow><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>ϵ</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f'(&#123;x&#125;) &#92;simeq &#92;displaystyle &#123;f(&#123;x+&#92;epsilon&#125;) - f(&#123;x&#125;)&#92;over &#92;epsilon&#125;</annotation></semantics></math>
+
+central difference는 구하려는 포인트부터 앞뒤로 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">&#92;epsilon</annotation></semantics></math> 만큼 앞에 있는 지점 사이 기울기로 미분계수를 구한다.
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≃</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>+</mo><mi>ϵ</mi></mrow><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>−</mo><mi>ϵ</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>ϵ</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f'(&#123;x&#125;) &#92;simeq &#92;displaystyle &#123;f(&#123;x+&#92;epsilon&#125;) - f(&#123;x-&#92;epsilon&#125;)&#92;over 2&#92;epsilon&#125;</annotation></semantics></math>
+
+정확도는 central difference가 높다.
+
+그래프로 살펴보면 그 차이가 확실히 보인다.
+<img src={figure1.src} alt="" loading="lazy" />
+
+<br />
+정확한 증명은 테일러 급수로 이루어진다.
+<br />
+<br />
+
+<details>
+<summary>정확한 증명</summary>
+
+**테일러 급수**
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a+u)&#92;;=&#92;;f(a)+u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+forward difference의 경우,
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a+u)&#92;;=&#92;;f(a)+u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a+u)-f(a)&#92;;=&#92;;u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mi>u</mi></mfrac><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><mi>u</mi><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">&#123;f(a+u)-f(a) &#92;over u&#125;&#92;;=&#92;;&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mi>u</mi></mfrac><mo>−</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">&#123;f(a+u)-f(a) &#92;over u&#125;-&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;&#92;;=&#92;;err(u)</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><mi>u</mi><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">err(u)&#92;;=&#92;;&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+로 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">err(u)</annotation></semantics></math>가 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>의 1차가 dominant하다.
+<br />
+반면, central difference의 경우,
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a+u)&#92;;=&#92;;f(a)+u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a-u)&#92;;=&#92;;f(a)-u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;2&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;2 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;2&#125;&#125;-&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mn>2</mn><mi>u</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>2</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>3</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(a+u)-f(a-u)&#92;;=&#92;;2u&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;2&#125;&#123;3&#33;&#125;u&#94;&#123;3&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>u</mi></mrow></mfrac><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">&#123;f(a+u)-f(a-u) &#92;over 2u&#125;&#92;;=&#92;;&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;+&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>u</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">&#123;f(a+u)-f(a-u) &#92;over 2u&#125;-&#92;frac&#123;&#92;mathrm&#123;d&#125; f&#125;&#123;&#92;mathrm&#123;d&#125; x&#125;&#92;;=&#92;;err(u)</annotation></semantics></math>
+
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">err(u)&#92;;=&#92;;&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+로 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">err(u)</annotation></semantics></math>가 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>의 2차가 dominant하다.
+</details>
+
+코드로 구현하면 다음과 같다.
+```python
+# central difference 사용
+def numerical_diff(f, x, eps=1e-4):
+    x0 = Variable(x.data - eps)
+    x1 = Variable(x.data + eps)
+    y0 = f(x0)
+    y1 = f(x1)
+    return (y1.data - y0.data)/(2*eps)
+
+f = Square()
+x = Variable(np.array(2.0))
+dy = numerical_diff(f, x)
+print(dy)
+```
+```
+4.00000000000
+```
+# 3. 합성 함수의 미분
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">&#123;y&#125;=(e&#94;&#123;x&#94;2&#125;)&#94;2</annotation></semantics></math>를 수치 미분하면 다음과 같다.
+
+```python
+def f(x):
+    A = Square()
+    B = Exp()
+    C = Square()
+    return C(B(A(x)))
+
+x = Variable(np.array(0.5))
+dy = numerical_diff(f, x)
+print(dy)
+```
+```
+3.2974426293330694
+```
+
+# 4. 수치 미분의 문제점
+수치 미분은 함수와 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>에 따라 오차가 커질 가능성이 있다.
+비교적 작은 central difference라도
+> <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">&#33;</mo></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">d</mi><mn>3</mn></msup><mi>f</mi></mrow><mrow><mi mathvariant="normal">d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">err(u)&#92;;=&#92;;&#92;frac&#123;1&#125;&#123;3&#33;&#125;u&#94;&#123;2&#125;&#92;frac&#123;&#92;mathrm&#123;d&#125;&#94;3 f&#125;&#123;&#92;mathrm&#123;d&#125; x&#94;&#123;3&#125;&#125;+...</annotation></semantics></math>
+
+오차가 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>의 3차 미분이 dominant하므로 함수의 성향과 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>에 따라 오차가 커진다.
+
+<br />
+또한 매개변수가 늘어남에 따라 계산량이 많아진다.
+
+backpropagation과 비교한 표를 chatGPT로 생성해달라고 했다.
+<table>
+  <tr>
+    <th>알고리즘</th>
+    <th>장점</th>
+    <th>단점</th>
+  </tr>
+  <tr>
+    <td>역전파(Backpropagation)</td>
+    <td>
+      <ul>
+        <li>많은 파라미터를 가진 심층 신경망의 학습에 효율적입니다.</li>
+        <li>비선형성과 복잡한 활성화 함수를 처리할 수 있습니다.</li>
+        <li>최적화를 위한 정확한 기울기를 제공합니다.</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>심층 신경망에서 사라지는 기울기 문제와 폭주하는 기울기 문제가 있을 수 있습니다.</li>
+        <li>최적화 도중 국소 최소값에 머무를 수 있습니다.</li>
+        <li>세밀한 하이퍼파라미터 튜닝이 필요합니다.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>수치 미분(Numerical Differentiation)</td>
+    <td>
+      <ul>
+        <li>구현과 이해가 쉽습니다.</li>
+        <li>미분이 불가능한 함수를 포함한 모든 함수와 함께 사용할 수 있습니다.</li>
+        <li>다른 방법으로 계산된 기울기의 수치적 검사로 사용할 수 있습니다.</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>파라미터가 많을 경우 계산 비용이 높아집니다.</li>
+        <li>부동 소수점 연산과 수치적 불안정성으로 인한 수치 오류에 취약합니다.</li>
+        <li>복잡한 비선형성과 활성화 함수에서는 잘 작동하지 않을 수 있습니다.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+<br />
+
+***
+Github: https://github.com/gsgh3016/Deep-Learning-from-Scratch3/blob/main/gamchan/part_1/step04.py

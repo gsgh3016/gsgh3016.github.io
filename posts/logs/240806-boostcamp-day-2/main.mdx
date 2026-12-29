@@ -1,0 +1,33 @@
+---
+title: "[부스트캠프] Day 2 회고"
+summary: "텐서 확장과 메모리 배치"
+date: "2024-08-06T19:06:12+09:00"
+menu: "logs"
+tags: ["1주차","AI","NLP","부스트캠프","회고"]
+contentLocale: ko
+draft: false
+---
+
+import figure1 from "./images/01.png";
+
+# 배운 점
+## 새로운 키워드
+- `torch.Tensor.expand()` vs `torch.Tensor.repeat()`: 전자는 크기가 1 차원이 있어야 한다. 후자는 추가 메모리를 할당한다.
+
+## 인사이트
+- view 메소드는 메모리가 연속적으로 할당된 경우에만 사용이 가능함 &rarr; 슬라이싱을 한 이후에는 메모리 연속성(contiguous)이 깨진다. reshape은 유연하지만 성능 저하됨
+	\* 메모리 연속성이 확실하고 성능이 중요하면 view, 안전하게는 reshape
+- 연산자 vs 연산자_: 전자는 연산 결과 새로운 객체 반환, 후자는 in-place 연산이다. 전자는 autograd와 호환성, 후자는 메모리 사용량에 강점을 보인다.
+- 대칭 이동 연산의 경우 다음 행렬을 곱하는 위치에 따라 달라진다. (아래 예시는 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3&#92;times3</annotation></semantics></math>)
+<img src={figure1.src} alt="" loading="lazy" />
+\* x축 대칭: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>x</mi></msub><mo>=</mo><msub><mi>J</mi><mn>3</mn></msub><mi>A</mi></mrow><annotation encoding="application/x-tex">A&#95;x = J&#95;3 A</annotation></semantics></math>
+\* y축 대칭: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>y</mi></msub><mo>=</mo><mi>A</mi><msub><mi>J</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">A&#95;y = A J&#95;3</annotation></semantics></math>
+
+# 좋았던 점
+- 텐서를 조작하면서 차원 변화가 헷갈렸는데 제대로 잡고 갔다.
+- 피어 세션 시간에 AI 트렌드를 따라가기 위한 유튜브 채널 추천을 했다.
+- NLP를 공부해야 하는 이유를 생각하게 됐다.
+
+# 아쉬운 점
+- 현재까지 단순한 문법 규칙 나열으로 느껴져 집중이 잘 안 되고 흥미가 떨어진다.
+- 할 일이 정리가 안 된 느낌이다. A 내용을 찾아봤다가 B 내용으로 넘어가는 상황이 꽤 길었다. &rarr; 집중할 수 있는 환경과 마인드셋을 어떻게 만들까?

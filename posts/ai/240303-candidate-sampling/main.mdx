@@ -1,0 +1,110 @@
+---
+title: "후보 샘플링(Candidate Sampling)"
+summary: "추천 시스템의 후보 샘플링"
+date: "2024-03-03T18:16:53+09:00"
+menu: "ai"
+tags: ["Classification","ML/DL","NLP"]
+contentLocale: ko
+draft: false
+---
+
+import figure1 from "./images/01.png";
+import figure2 from "./images/02.png";
+import figure3 from "./images/03.png";
+import figure4 from "./images/04.png";
+import figure5 from "./images/05.png";
+import figure6 from "./images/06.png";
+
+[원본](https://www.tensorflow.org/extras/candidate_sampling.pdf)
+
+예전(2016)에 구글에서 발표한 유튜브 추천 시스템 논문을 리뷰하다가 Candidate Sampling이라는 용어가 나왔다. 마침 텐서플로우에 해당 개념을 쉽게 설명한 문서를 발견해 리뷰하려고 한다.
+
+# Candidate Sampling?
+
+## 멀티 클래스 및 멀티 레이블 문제
+
+후보 샘플링(Candidate Sampling)은 딥러닝 모델을 사용하여 멀티 클래스 또는 멀티 레이블 문제를 학습할 때 사용되는 기술이다. 멀티 클래스 문제는 모델이 여러 클래스 중 하나를 선택하는 반면, 멀티 레이블 문제는 모델이 여러 클래스 중 하나 이상을 선택한다.
+
+간단하게 살펴보자면 멀티 클래스 문제에서는 오직 하나의 클래스만 선택된다. 활성화 함수로는 소프트맥스 함수가 사용되며, 따라서 크로스 엔트로피 함수가 손실 함수가 된다. 반면 멀티 레이블 문제는 각 클래스가 선택될 수도, 아닐 수도 있다. 따라서 각 클래스의 선택을 이진 선택 문제로 분리해서 본다.
+
+멀티 레이블 문제에서 활성화 함수로는 시그모이드 함수가 각 클래스 별로 적용되고, 손실 함수도 각 클래스 별로 이진 크로스 엔트로피 함수가 적용된다.
+
+## 훈련 속도
+
+멀티 클래스 또는 멀티 레이블 문제에서 클래스 개수가 많아지면 속도가 급격하게 낮아진다.
+
+단순하게 멀티 클래스 문제에서 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math> 개의 1차원 입력 벡터, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> 개의 1차원 출력 벡터를 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>×</mo><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M &#92;times (N + 1)</annotation></semantics></math> 개의 가중치를 계산해야 한다.
+
+멀티 레이블의 경우에도 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>×</mo><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M &#92;times (N + 1)</annotation></semantics></math> 개의 가중치를 계산해야 한다. 모델의 크기가 커지면 커질 수록 훈련 속도는 현저하게 느려지고 메모리 용량도 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>×</mo><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M &#92;times (N + 1)</annotation></semantics></math>에 비례하게 혹은 그 이상으로 차지한다.
+
+# 후보 클래스 집합(Set of Candidate Classes)
+
+후보 샘플링은 훈련 속도를 높이기 위해 후보 클래스 집합(Set of Candidate Classes)이라는 개념을 도입한다.
+
+후보 클래스 집합은 각 훈련 데이터 샘플에 대해 무작위로 선택된 클래스로 구성된다. 모델은 전체 클래스 대신 후보 클래스 집합에 대해 확률만 계산하면 된다. 마치 고등학교 통계 시간에서 배운 모집단과 표본 집단의 관계와 같다. 모집단의 확률을 계산할 때 모집단의 일부를 표본 집단으로 추려 표본 집단에서 추정하는 방법과 같다.
+
+## 후보 샘플링의 장점
+
+### 훈련 속도 향상
+
+후보 클래스 집합으로 학습 속도를 향상할 수 있다. 이는 후보 클래스 집합의 크기에 따라 결정된다. 후보 클래스 집합의 크기를 늘리면 늘릴 수록 좀 더 정확해진다(일부 문제에서는 유의미한 차이 X). 마치 표본 집단의 크기와 정확도가 trade-off 관계에 있는 것과 같다.
+
+### 메모리 사용량 감소
+
+모델은 모든 클래스에 대한 정보를 저장할 필요가 없으므로 메모리 사용량이 감소한다. 이는 모델의 크기가 크면 클 수록, 후보 클래스 집합의 크기가 작으면 작을 수록 유의미해진다. 예를 들어 유튜브 추천 알고리즘을 후보 샘플링 문제로 해결할 때, 나한테 전 세계 유튜브 영상에서 추천해주는 것과 한국 유튜브 영상에서 추천해주는 것은 메모리 사용에서 엄청난 차이가 생길 것이다.
+
+### 모델 정확도 향상
+
+일부 경우 모델 정확도를 향상시킬 수 있다. 앞선 예로 유튜브 추천 시스템에서 나한테 한국 유튜브 영상을 추려 추천해주는 것과 모든 유튜브 영상에서 추천해주는 것은 정확도 차이가 생길 수 밖에 없다.
+
+# 후보 샘플링 알고리즘 종류
+
+<img src={figure1.src} alt="" loading="lazy" />
+
+## Sampled Softmax
+
+<img src={figure2.src} alt="" loading="lazy" />
+
+<img src={figure3.src} alt="" loading="lazy" />
+
+앞서 말했다시피 멀티 클래스 문제에서(N:1 선택 문제) 활성화 함수는 소프트맥스 함수이고, 손실 함수는 크로스 엔트로피 함수이다. 멀티 클래스 문제에서 시간/공간 효율을 올리기 위해 전체 선택지에서 몇 개만 추려(Sampled) 선택지를 줄이는 방법부터 생각할 수 있다.
+
+이렇게 추려진 선택지는 출력 클래스 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">t&#95;i</annotation></semantics></math>에 있을 수도, 없을 수도 있다. 이 상황에서 다시 소프트맥스 함수에서 크로스 엔트로피 함수가 도출 된 과정을 보자. 각 항은 입력 데이터에서 클래스가 나올 확률(정확히는 확률과 그 확률의 로그)의 합이다. 이 과정에서 추가로 고려할 점은 각 클래스가 샘플로 선택될 확률이다.
+
+우리가 훈련할 함수는 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(x, y)</annotation></semantics></math>이다. 문맥 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>일 때 출력 클래스 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>가 나올 확률은 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(y&#124;x)</annotation></semantics></math>이고 문맥 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>일 때 출력 클래스 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>가 샘플로 선택될 확률은 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>y</mi><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(y&#124;x)</annotation></semantics></math>이다. 샘플은 실제 정답을 반영할 수도 아닐 수도 있기 때문에 최종 후보군은 실제 정답을 반드시 반영한다. 그렇게 되면 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>y</mi><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>C</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(y&#124;x) &#92;neq P(C&#95;i&#124;x&#95;i)</annotation></semantics></math>임을 알 수 있다. 학습할 함수는 최종 후보군 확률 정보도 같이 가까워진다.
+
+## NCE(Noise Contrasive Estimation) & Negative Sampling
+
+<img src={figure4.src} alt="" loading="lazy" />
+
+멀티 레이블 문제(N:M 선택)를 살펴보자. 멀티 레이블의 손실 함수는 이진 크로스 엔트로피이다. 각 클래스는 선택될 수도(Positive), 안 될 수도(Negative) 있다. 확장해서 생각하면 선택되지 않는 클래스 중 일부만 학습에 이용한다면 모델을 더 정확하게 학습할 수 있다.
+
+여기서 두 가지 선택지가 있다. 선택하는 행위 자체도 학습할 것인지 혹은 선택 방법은 고정하고 정답만 학습하는 방법이다. 전자는 Negative Sampling이고, 후자는 NCE이다. Negative Sampling을 보면 학습할 함수가 샘플을 뽑는 과정을 포함하고 있다. 손실 함수 값이 학습하는 함수 값과 유사해진다. 반면 NCE는 샘플을 뽑는 과정은 정해져있고 실제 정답을 맞추는 과정만 학습한다.
+
+## Sampled Logistic
+
+<img src={figure5.src} alt="" loading="lazy" />
+
+<img src={figure6.src} alt="" loading="lazy" />
+
+Sampled Logistic은 NCE에서 샘플링 차이가 있다. NCE는 Negative 클래스만 샘플링하는 반면, Sampled Logistic은 샘플링 후 Positive 클래스를 배제한다. 따라서 손실 함수의 차이가 생기는데 기본적으로 두 알고리즘 모두 log-odds에 기반한 손실 함수 꼴이 나타난다. NCE는 클래스 확률과 샘플링 확률의 log-odds, Sampled Logistic은 Positive/Sampled Negative의 log-odds로 나타난다.
+
+# 샘플링 과정
+
+## Context-Specific vs Generic Sampling
+
+샘플링 과정에서 어떤 클래스로 추려낼 것인지는 정확도에 영향을 미칠 것이다. 예를 들어 "나는 매일 밤 12시에"이라는 문맥이 주어진다면 "12", "시", "에"라는 단어로 다음 단어를 예측하는 것과 "밤", "12", "시"라는 단어로 다음 단어를 예측하는 것은 정확도 차이가 있다. uniform sampling, unigram sampling 등은 문맥과 무관한 generic sampling에 속한다. [원본](https://www.tensorflow.org/extras/candidate_sampling.pdf) 저자는 이런 generic sampling을 위주로 설명하는데 그 이유는 다음 챕터에서 설명한다.
+
+## Batchwise Sampling
+
+지금까지 설명한 알고리즘은 각 batch에서 같은 샘플을 사용한다. 하지만 이 가정은 직관과 반대된다. 만약 모든 데이터마다 샘플링을 한다면 좀 더 빠르게 수렴하지 않을까? 다음과 같은 이점 때문에 저자는 모든 데이터에 같은 샘플을 적용했다고 한다.
+
+1. 하드웨어 속도
+이 문서에서 모델 학습은 결국 generic 문맥에서 feature vector를 추출하고 행렬 곱 연산으로 이루어진다. 그리고 GPU 사용에서 다음과 같은 이점을 가진다.
+> - GPU는 작은 행렬 곱 연산을 여러 번 하는 것보다 큰 행렬 곱 연산 한 번을 할 때 더 성능이 좋다.
+&rarr; 모든 데이터에 대해서 샘플링을 진행하여 매번 새로운 행렬 곱 연산을 수행한다면 이는 작은 행렬 곱 연산을 매번 수행하는 것과 같다.
+> - 데이터가 클 때, GPU에서 데이터를 불러오는 작업은 오래 걸린다.
+&rarr; 모든 데이터에서 동일한 샘플을 적용한다면 데이터 로딩을 한 번만 수행하면 된다.
+
+2. 연산 오버해드
+클래스 임베딩 벡터를 가져오는 작업(fetching)이 feature vector의 곱 연산보다 더 오버헤드가 크다. 그래서 각 batch마다 같은 샘플 데이터를 사용한다.

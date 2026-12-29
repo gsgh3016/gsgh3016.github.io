@@ -1,0 +1,214 @@
+---
+title: "[C++] 스트림(stream)(3) 문자열 스트림(<sstream>) 헤더"
+summary: "C++ 문자열 스트림과 파싱"
+date: "2023-04-13T20:22:27+09:00"
+menu: "backend"
+tags: ["C++"]
+contentLocale: ko
+draft: false
+---
+
+import figure1 from "./images/01.png";
+import figure2 from "./images/02.png";
+import figure3 from "./images/03.png";
+import figure4 from "./images/04.png";
+import figure5 from "./images/05.png";
+import figure6 from "./images/06.png";
+import figure7 from "./images/07.png";
+import figure8 from "./images/08.png";
+import figure9 from "./images/09.png";
+import figure10 from "./images/10.png";
+import figure11 from "./images/11.png";
+
+`string`을 다루다보면 문자열을 잘라야 할 경우가 많이 생긴다. 이번 포스팅에서는 `<sstream>` 헤더를 소개하고 문자열을 자르는 여러가지 경우를 살펴본다.
+[cppreference](https://en.cppreference.com/w/cpp/header/sstream)
+<br />
+
+***
+# 1. `<sstream>`
+## 1-1  `std::stringstream`
+<img src={figure1.src} alt="" loading="lazy" />
+`stringstream` 클래스는(자식 클래스) `iostream`를 상속받아서(부모 클래스) `iostream` 메소드를 전부 사용할 수 있다. 하지만 클래스 상속만 이루어지기 때문에 `<sstream>` 헤더만 include 한다고 `<iostream>` 헤더가 include 되지는 않는다.
+
+`std::istringstream`과 `std::ostringstream`도 있는데 부모 클래스가 각각 `std::istream`, `std:ostream`이라 쓰임이 보다 한정적이다. 이번 포스팅에서는 `std::stringstream`을 중점적으로 서술한다.
+<br />
+
+***
+## 1-2 상속 받은 클래스
+`std::iostream`을 상속받아서 멤버 함수와 `std::iostream`의 부모 클래스, 그 위 부모 클래스들의 멤버 함수 모두 사용가능하다.
+### `std::istream`
+<img src={figure2.src} alt="" loading="lazy" />
+`get`과 `getline`이 보이는데 `<string>` 헤더에 선언된 `std::getline`와 다르다. `std::istream::getline`은 `char*`이 argument로 들어가는 반면, `std::getline`은 stream이 argument로 들어간다. `char*`는 modern C++ 스타일이 아니므로 자세하게 짚지 않고 넘어가겠다.
+[get](https://en.cppreference.com/w/cpp/io/basic_istream/get)
+[getline](https://en.cppreference.com/w/cpp/io/basic_istream/getline)
+
+### `std::ostream`
+<img src={figure3.src} alt="" loading="lazy" />
+
+### `std::ios`
+<img src={figure4.src} alt="" loading="lazy" />
+
+### `std::ios_base`
+<img src={figure5.src} alt="" loading="lazy" />
+
+<br />
+
+***
+## 1-3 [`std::stringstream` vs `std::string` vs `char* (char[])`](/posts/backend/230412-cpp-string-comparison/)
+***
+## 1-4 `std::stringstream::str`
+`std::stringstream::str`은 문자열 스트림 버퍼 속 문자열을 나타내는 메소드 함수이다.
+```cpp
+#include <iostream>
+#include <sstream>
+
+int main() {
+    std::string s("Hello World");
+    std::stringstream ss(s);
+
+    std::cout << ss.str() << std::endl;
+    return 0;
+}
+```
+<img src={figure6.src} alt="" loading="lazy" />
+<br />
+
+***
+# 2. 문자열 자르기
+## 2-1 스페이스(`' '`) 자르기
+`std::iostream`과 `std::stringstream`은 스페이스(`' '`)와 줄바꿈(`'\n'`)를 만나면 버퍼 입력이 종료되고 버퍼에 저장된 값이 `>>` 혹은  `<<` 연산자로 배출된다.
+
+이때 문자열을 스페이스를 포함해서
+1. 표준 입력
+2. `std::string` 저장된 문자열을 자르고 싶을 경우가 있다.
+
+1번 케이스를 구현하면 다음과 같다.
+```cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+int main() {
+    std::string inputStr, tmp;
+    std::stringstream ss;
+    std::getline(std::cin, inputStr);
+    ss.str(inputStr);
+    while(ss >> tmp) {
+        std::cout << tmp << std::endl;
+    }
+    return 0;
+}
+```
+[Velog 원문 보기](https://velog.io/@gsgh3016/C-%EC%8A%A4%ED%8A%B8%EB%A6%BCstream3-%EB%AC%B8%EC%9E%90%EC%97%B4-%EC%8A%A4%ED%8A%B8%EB%A6%BCsstream-%ED%97%A4%EB%8D%94)
+```cpp
+std::getline(std::cin, inputStr);
+```
+`std::getline()`으로 입력을 받는 이유는 앞서 말한 `std::cin`이 스페이스와 줄바꿈으로 버퍼 입력을 종료하기 때문이다. 라인별로 입력을 받아 `ss >> tmp`에서 실제로 자르는 동작이 이루어진다.
+<br />
+
+2번 케이스를 구현하면 다음과 같다.
+```cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+int main() {
+    std::string inputStr("Split this string"), tmp;
+    std::stringstream ss(inputStr);
+    while(ss >> tmp) {
+        std::cout << tmp << std::endl;
+    }
+    return 0;
+}
+```
+<img src={figure7.src} alt="" loading="lazy" />
+```cpp
+std::stringstream ss(inputStr);
+```
+에서 생성자로 `std::string`형 데이터가 들어갔다. 하지만 스트림에 들어갈 때 잘리는 것이 아닌 `>>` 연산자로 잘린다. 만약 위 코드에서 `while`문을 다음 코드로 대체하면
+```cpp
+std::cout << ss.str() << std::endl;
+// ss.str() -> ss.rdbuf()도 가능.
+```
+<img src={figure8.src} alt="" loading="lazy" />
+이런 결과가 출력된다.
+<br />
+
+***
+## 2-2 구분자(delimiter) 기준 자르기
+`>>` 연산자는 버퍼를 스페이스, 줄바꿈 문자를 기준으로 자른다. 만약 여기에 구분자를 변경한다면 다음과 같이 코드를 짜면 된다.
+```cpp
+#include <iostream>
+#include <sstream>
+#include <string>
+
+int main() {
+    std::string inputStr("split this string"), tmp;
+    std::stringstream ss(inputStr);
+    while(std::getline(ss, tmp, 'i')) {
+        std::cout << tmp << std::endl;
+    }
+    return 0;
+}
+```
+<img src={figure9.src} alt="" loading="lazy" />
+여기서 유의해야 할 점은 `std::getline()`에서 구분자는 `char`형 변수만 들어갈 수 있다. 이말은 `std::getline()`에서는 구분자를 여러 가지로 설정할 수 없다는 뜻이다. 만약 구분자가 문자열일 경우, 다음과 같은 코드로 해결할 수 있다.
+```cpp
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <algorithm>
+
+int main() {
+    std::string input_string = "apple!@#$orange!@#$!banana!@#$!pineapple!@#$!mango";
+    std::string delimiter = "!@#$";
+
+    std::stringstream ss(input_string);
+    std::string token;
+
+    while (std::getline(ss, token, delimiter[0])) {
+        for (char c: delimiter.substr(1)) {
+            token.erase(std::remove(token.begin(),
+                                    token.end(),
+                                    c),
+                        token.end());
+        }
+        if (!token.empty() ){
+            std::cout << token << std::endl;
+        }
+    }
+    return 0;
+}
+```
+<img src={figure10.src} alt="" loading="lazy" />
+위 코드를 간단하게 보면, `std::getline()`과 `std::string::erase()`, `std::remove()`로 문자열을 자르고 있다.
+`<algorithm>` 헤더의 `std::remove()`는 제거한 위치 바로 뒤 위치를 return해, `std::string::erase()`는 제거한 뒤 위치에 있는 모든 문자를 지운다. `문자열|delimiter|문자열`일 경우 `delimiter` 뒤 문자열은 `while`문이 돌아가면서 다음 타겟이 되기 때문이다.
+<br />
+
+***
+## 2-3 소수점 자리수 버리기
+문자열을 자를 때 기준이 꼭 문자가 되진 않는다. `std::string::substr()`은 특정 index 위치부터 임의의 크기까지 문자를 자를 수 있다.
+
+> ```cpp
+> std::string dest = src.substr(i, n)		// i index부터 n개 문자 자르기
+> ```
+
+소수점 자리수를 조절하는 경우를 생각해보자. 소수점 자리는 `std::string::substr()`으로 하기 곤란하다. 숫자의 길이가 정해지지 않았기 때문이다. 다음 코드를 보자.
+```cpp
+#include <iostream>
+#include <sstream>
+#include <cmath>
+#include <iomanip>
+
+int main() {
+    std::stringstream ss;
+
+    ss << std::fixed << std::setprecision(2);
+    ss << M_PI;
+    std::cout << M_PI << std::endl;
+    std::cout << ss.str() << std::endl;
+    return 0;
+}
+```
+<img src={figure11.src} alt="" loading="lazy" />
+`std::cout`을 `std::fixed`와 `std::setprecision`으로 소수점 자리를 고정한 것처럼, `std::stringstream`도 소수점 자리를 고정할 수 있다. `std::iostream`을 상속받았기 때문이다.

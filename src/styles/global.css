@@ -916,7 +916,8 @@ a {
   padding-left: 12px;
 }
 
-@media (max-width: 1320px) {
+/* Leave room for the 1120px article, the 182px side rail and the scrollbar. */
+@media (max-width: 1520px) {
   .article-layout {
     display: block;
   }
