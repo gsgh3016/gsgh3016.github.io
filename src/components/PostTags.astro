@@ -1,0 +1,18 @@
+---
+import { type Locale } from "../i18n";
+import { tagPath } from "../lib/post-tags";
+
+interface Props {
+  locale: Locale;
+  tags: string[];
+  label: string;
+}
+
+const { locale, tags, label } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="post-tags" aria-label={label}>
+    {tags.map((tag) => <li><a href={tagPath(tag, locale)}>{tag}</a></li>)}
+  </ul>
+)}

@@ -15,7 +15,7 @@ import figure3 from "./images/03.png";
 # 1.5.1 가상 메모리란(중요도 3)
 프로세스 전체가 메모리에 올라오지 않아도 프로세스가 실행됨 &rarr; 일부만 메모리에 로드, 나머지는 디스크에 둠
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="가상 메모리의 일부 영역은 물리 메모리에, 나머지는 디스크에 연결된다." loading="lazy" />
 
 ## 장점
 
@@ -27,7 +27,7 @@ import figure3 from "./images/03.png";
 
 프로새수에서 필요한 페이지만 메모리에 로드
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="요구 페이징에서 논리 페이지 2는 페이지 테이블을 거쳐 물리 프레임에 연결되고 다른 페이지는 디스크와 오간다." loading="lazy" />
 
 ## 페이지 테이블
 
@@ -38,7 +38,7 @@ import figure3 from "./images/03.png";
 
 물리 메모리에 필요한 페이지가 없는 경우
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="페이지 부재가 발생하면 운영체제가 디스크에서 빈 프레임으로 페이지를 읽고 페이지 테이블을 갱신한 뒤 접근을 재시도한다." loading="lazy" />
 
 1. 페이지 테이블 확인 후 `ì` 반환
 2. 페이지 주소 값 유효성 검사

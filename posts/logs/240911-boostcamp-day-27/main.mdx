@@ -22,15 +22,15 @@ import figure4 from "./images/04.png";
 - 어제 피어세션때 공유한 바로는 label값이 2 이하이거나 3 이상이면 연관성이 뚜렷하게 드러나는데, 그 사이 지점에서 애매했다고 한다. 나는 그 점에서 착안해 경계값이 2~3인 데이터를 집중 공략했다. 파이차트로 비교해보니 텍스트 출처에서 미세한 차이가 있었다. 슬랙 대화를 Round-trip translation한 텍스트 데이터가 유난히 줄어 들었는데, 구어체나 비문에 가까운 슬랙 메세지가 번역기에 입력되면서 오류가 발생할 가능성이 높아보였다.
 - 형태소 분석 후 토큰 공유 비율을 도출해봤다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="레이블이 0에서 5로 커질수록 공유 토큰 비율 중앙값이 약 0.1에서 0.7로 높아지는 상자 그림" loading="lazy" />
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="전체 데이터에서 레이블과 공유 토큰 비율의 상관계수는 약 0.622, 스피어만 상관계수는 약 0.624다." loading="lazy" />
 
 생각보다 경향성이 뚜렷했다. 하지만 경계값에서는 경향성의 의미가 없었다. 양 끝 값에서는 비율이 급격히 높아져서 전반적으로 상관계수 값이 높은 것 같다. 경계값에서 잘라내 상관계수를 계산하면 무경향성을 뚜렷하게 확인했다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="레이블이 2.0부터 3.0 사이인 구간에서는 공유 토큰 비율의 중앙값이 0.2~0.3에 모이고 분포가 겹친다." loading="lazy" />
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="경계 구간에서 레이블과 공유 토큰 비율의 상관계수는 약 0.144, 스피어만 상관계수는 약 0.160이다." loading="lazy" />
 
 
 # 16:00 ~ 19:00

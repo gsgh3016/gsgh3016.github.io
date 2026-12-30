@@ -59,13 +59,13 @@ import figure6 from "./images/06.png";
 
 # 후보 샘플링 알고리즘 종류
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="NCE, 음성 샘플링, 샘플링·전체 로지스틱 및 소프트맥스의 학습 대상과 손실 함수 비교표" loading="lazy" />
 
 ## Sampled Softmax
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="샘플링 알고리즘 표의 열은 양성 클래스, 음성 클래스, 손실 함수의 입력, 손실 종류, 근사할 값 순이다." loading="lazy" />
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="Sampled Softmax는 점수에서 로그 샘플링 확률을 뺀 뒤 소프트맥스 손실을 적용한다." loading="lazy" />
 
 앞서 말했다시피 멀티 클래스 문제에서(N:1 선택 문제) 활성화 함수는 소프트맥스 함수이고, 손실 함수는 크로스 엔트로피 함수이다. 멀티 클래스 문제에서 시간/공간 효율을 올리기 위해 전체 선택지에서 몇 개만 추려(Sampled) 선택지를 줄이는 방법부터 생각할 수 있다.
 
@@ -75,7 +75,7 @@ import figure6 from "./images/06.png";
 
 ## NCE(Noise Contrasive Estimation) & Negative Sampling
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="NCE와 음성 샘플링은 모두 로지스틱 손실을 쓰지만 NCE는 샘플링 확률로 점수를 보정한다." loading="lazy" />
 
 멀티 레이블 문제(N:M 선택)를 살펴보자. 멀티 레이블의 손실 함수는 이진 크로스 엔트로피이다. 각 클래스는 선택될 수도(Positive), 안 될 수도(Negative) 있다. 확장해서 생각하면 선택되지 않는 클래스 중 일부만 학습에 이용한다면 모델을 더 정확하게 학습할 수 있다.
 
@@ -83,9 +83,9 @@ import figure6 from "./images/06.png";
 
 ## Sampled Logistic
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="Sampled Logistic 표에서 양성·음성 클래스와 손실의 입력·종류, 근사 대상을 구분하는 열 제목" loading="lazy" />
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="Sampled Logistic은 양성 클래스를 제외한 표본을 음성으로 삼고 로그 오즈를 근사한다." loading="lazy" />
 
 Sampled Logistic은 NCE에서 샘플링 차이가 있다. NCE는 Negative 클래스만 샘플링하는 반면, Sampled Logistic은 샘플링 후 Positive 클래스를 배제한다. 따라서 손실 함수의 차이가 생기는데 기본적으로 두 알고리즘 모두 log-odds에 기반한 손실 함수 꼴이 나타난다. NCE는 클래스 확률과 샘플링 확률의 log-odds, Sampled Logistic은 Positive/Sampled Negative의 log-odds로 나타난다.
 

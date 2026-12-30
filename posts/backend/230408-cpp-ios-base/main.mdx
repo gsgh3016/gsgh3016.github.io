@@ -41,7 +41,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="3.14를 일반 소수, 과학적 표기, 16진 부동소수점으로 각각 출력한 결과" loading="lazy" />
 
 ```cpp
 std::cout << std::fixed << how_to_fix
@@ -87,13 +87,13 @@ int main(){
     return 0;
 }
 ```
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="숫자 1과 공백이 포함된 문자열을 입력한 뒤 두 값을 이어서 출력한 결과" loading="lazy" />
 <br />
 
 ***
 ## 2-2 `fail`, `clear`
 만약 위 코드에서 it's string 먼저 입력했다면 어떻게 될까?
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="정수 대신 문자열을 입력하자 숫자 0만 출력된다." loading="lazy" />
 
 `getline` 함수는 실행되지 않고 `num`, `str` 어디에도 값이 입력되지 않았다. `cin`에 잘못된 값이 입력됐고, 이에 입력 버퍼의 상태 플래그가 입력 받지 않음으로 변경됐기 때문이다.
 
@@ -124,7 +124,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="첫 글자 i를 제외한 나머지 문자열이 숫자 0에 이어 출력된 결과" loading="lazy" />
 <br />
 
 ***
@@ -158,7 +158,7 @@ int main()
     std::cout << "Result after tie(): " << std::quoted(value) << "\n";
 }
 ```
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="tie 호출 전에는 0, 호출 후에는 Hello가 읽힌다." loading="lazy" />
 
 `os`와 `is` 모두 `test.txt` 파일 내부 데이터 흐름을 나타내는 파일 스트림이다. 두 스트림은 독자적으로 동작한다.
 
@@ -195,7 +195,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="cout.precision과 iomanip을 사용한 결과가 모두 3.1416이다." loading="lazy" />
 <br />
 
 ***
@@ -217,7 +217,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="cout.width와 iomanip 모두 3.14159 앞에 공백을 넣어 같은 폭으로 출력한다." loading="lazy" />
 설정 값인 `10`으로 맞춰서 출력된다. 이때 오른쪽 정렬로 출력되어 나머지는 스페이스로 채워진다.
 <br />
 
@@ -225,7 +225,7 @@ int main() {
 ## 3-3 `std::ios::sync_with_stdio()`
 [sync_with_stdio()](https://en.cppreference.com/w/cpp/io/ios_base/sync_with_stdio)
 이름에서 볼 수 있듯이, C의 표준 입출력인 `stdio`와 C++의 표준 입출력을 동기화할 지 여부를 결정한다. 좀 더 구체적으로 보기 위해 C와 C++의 입출력을 표로 그렸다.(chatGPT)
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="C의 stdio와 C++의 iostream을 버퍼링, 동기화 방식과 비용, 입출력 함수별로 비교한 표" loading="lazy" />
 둘 다 버퍼를 사용하는 방법으로 입/출력을 진행하므로 이때 버퍼를 동기화할지 여부이다.
 ```cpp
 #include <iostream>
@@ -239,7 +239,7 @@ int main()
     std::cout << "c\n";
 }
 ```
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="동기화를 끄자 출력 순서가 b, a, c가 된 사례" loading="lazy" />
 
 다음과 같이 동기화를 끊어놨기 때문에 C의 함수인 `std::printf`가 먼저 실행된다.(경우에 따라서는 나중에 실행되기도 한다.)
 <br />

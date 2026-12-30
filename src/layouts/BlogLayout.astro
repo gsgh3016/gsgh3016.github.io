@@ -13,11 +13,14 @@ interface Props {
   description: string;
   bodyClass?: string;
   locale?: Locale;
+  availableLocales?: readonly Locale[];
 }
 
-const { title, description, bodyClass = "", locale = defaultLocale } = Astro.props;
+const { title, description, bodyClass = "", locale = defaultLocale, availableLocales } = Astro.props;
 const home = getHomeCopy(locale);
-const pageLocaleOptions = getLocaleOptionsForPath(Astro.url.pathname);
+const pageLocaleOptions = getLocaleOptionsForPath(Astro.url.pathname).filter(
+  (option) => !availableLocales || availableLocales.includes(option.locale),
+);
 const pageTitle = title.includes(home.pageTitle) ? title : `${title} | ${home.pageTitle}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://gsgh3016.github.io");
 const alternateBaseUrl = Astro.site ?? "https://gsgh3016.github.io";

@@ -11,6 +11,7 @@ export const home = {
   categoryNavLabel: "Post categories",
   directActionsLabel: "Header actions",
   languageToggleLabel: "Change language",
+  languageUnavailableLabel: "Korean translation unavailable",
   brandMark: "G",
   categories: [
     { label: "All", href: "/en/posts/" },
@@ -29,25 +30,16 @@ export const home = {
   },
   menu: {
     buttonLabel: "Menu",
-    href: "/en/posts/",
   },
   hero: {
     kicker: "Public notes for building, debugging, and shipping.",
     title: ["Kang Gamchan", "Tech Blog"],
     lede: "I write about frontend, backend, infrastructure, and AI workflows through real decisions, tradeoffs, and verification.",
-    documentLabel: "Profile document downloads",
+    actionsLabel: "Explore posts",
   },
-  documents: [
-    {
-      label: "Resume",
-      href: "/downloads/resume.md",
-      download: "gsgh3016-resume.md",
-    },
-    {
-      label: "Portfolio",
-      href: "/downloads/portfolio.md",
-      download: "gsgh3016-portfolio.md",
-    },
+  actions: [
+    { label: "All posts", href: "/en/posts/" },
+    { label: "Work logs", href: "/en/posts/logs/" },
   ],
   posts: {
     indexTitle: "Posts",
@@ -64,11 +56,11 @@ export const home = {
     },
     emptyAll: {
       title: "No published posts yet.",
-      description: "Add a non-draft MDX post and it will appear here automatically.",
+      description: "New posts will appear here when published.",
     },
     emptyMenu: {
       title: "No published posts in this menu yet.",
-      codeSuffix: " to make a post appear here automatically.",
+      allPosts: "All posts",
     },
     menuPageTitleSuffix: " Posts",
     menuDescriptionPrefix: "Posts in the ",

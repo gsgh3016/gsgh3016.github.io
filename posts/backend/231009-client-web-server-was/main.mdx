@@ -23,13 +23,13 @@ import figure6 from "./images/06.png";
 
 데이터가 전송될 때 HTTP 프로토콜은 stream 형태로 데이터를 송/수신하는데 이때 stream이란 시작과 끝을 알 수 없는 데이터 흐름을 이야기한다. 그렇다면 어떤 데이터를 송/수신하고 어떻게 읽는지에 대한 정보 또한 필요하다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="두 애플리케이션 사이에서 요청과 응답이 각각 쓰기 버퍼에서 상대의 읽기 버퍼로 전달된다." loading="lazy" />
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="브라우저가 /a.html을 요청하면 웹 서버가 해당 파일을 읽어 응답 스트림으로 보낸다." loading="lazy" />
 
 따라서 데이터를 송수신할 때 데이터의 메타 정보를 header에 포함한다. 흔히 접하는 URL(Uniform Resource Location)도 이런 메타 정보에 해당한다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="HTTP 요청의 URL과 콘텐츠 유형, 본문에 앰퍼샌드로 구분해 담은 폼 필드 예시" loading="lazy" />
 
 header 정보 중 가장 중요한 데이터는 2가지이다. 하나는 Status-Code, 하나는 Content-Type이다.
 
@@ -69,7 +69,7 @@ HTTP 헤더의 Content-Type 필드는 송수신되는 데이터의 종류를 나
 
 이때 클라이언트의 요청을 효율적으로 처리하기 위해 소프트웨어로 구현되는 서버는 크게 웹서버와 웹 어플리케이션 서버(WAS)로 구성된다.
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="브라우저의 POST 요청이 웹 서버와 WAS를 거쳐 데이터베이스에 전달된다." loading="lazy" />
 
 - 웹 서버는 HTML, CSS, 이미지와 같은 정적인 컨텐츠를 클라이언트에게 전송한다.
 - WAS는 동적인 컨텐츠 전송과 보안, DB와의 상호 작용 등 다소 복잡한 연산을 수행한다.
@@ -102,7 +102,7 @@ HTTP 헤더의 Content-Type 필드는 송수신되는 데이터의 종류를 나
 
 ### 서블릿과 요청/응답
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="웹 서버에서 요청을 넘겨받은 WAS가 요청·응답 객체를 만들고 서블릿이 DB 작업 후 응답을 돌려준다." loading="lazy" />
 
 브라우저에서 특정 요청이 Stream으로 들어오면 웹 서버에 String으로 파싱되고 pre-processing이 이루어진다. 그리고 웹 서버는 WAS에 클라이언트 요청을 위임하여 좀 더 복잡한 연산이 이루어진다.
 
@@ -114,7 +114,7 @@ HTTP 헤더의 Content-Type 필드는 송수신되는 데이터의 종류를 나
 
 HTTP 프로토콜의 기본 데이터 형식은 html이다. 이때 자바에서 동적 데이터 응답을 위해서는 2가지 방법을 생각할 수 있다.
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="HTML 안에 자바 코드를 넣은 JSP가 자바 코드 안에 HTML을 담는 서블릿으로 변환된다." loading="lazy" />
 
 - 자바 코드 속 html 코드
 - html 코드 속 자바 코드

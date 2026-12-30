@@ -38,9 +38,9 @@ import figure16 from "./images/16.png";
 - 중기 스케줄링: 메모리에 로드된 프로세스 수를 동적으로 조절. 프로세스가 많이 로드 될 시, 스왑 아웃으로 일부 프로세스를 통째로 저장
 - 단기 스케줄링(CPU 스케줄링): 준비 큐에 있는 프로세스 중, 알고리즘을 통해 어떤 프로세스를 먼저 실행(디스패치) 할지 결정
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="장기 스케줄링은 생성에서 준비로, 단기는 준비와 실행 사이에서, 중기는 중단과 재시작 과정에서 작동한다." loading="lazy" />
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="준비 큐에서 선택된 프로세스는 CPU를 할당받아 실행되며 시간 초과 시 준비 큐로, 입출력 요청 시 대기 큐로 간다." loading="lazy" />
 
 - 스와핑: 프로세슬르 통째로 메모리 영역/저장 공간으로 옮기는 것
 - 스왑 아웃: 메모리 공간보다 많은 프로세스가 로드 &rarr; 중기 스케줄러가 준비/대기 중인 프로세스를 저장 공간으로 옮겨 저장
@@ -121,27 +121,27 @@ background 큐: 응답 속도보다 성능을 중요시하는 프로세스
 
 ## 예제
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="P1부터 P5의 준비 큐 도착 시각은 각각 0, 20, 40, 60, 80이고 예상 실행 시간은 150, 60, 300, 270, 120이다." loading="lazy" />
 
 - FCFS
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="FCFS에서 P1, P2, P3, P4, P5 순으로 실행되며 각각 시각 150, 210, 510, 780, 900에 끝난다." loading="lazy" />
 
 - SJF
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="SJF에서 P1, P2, P5, P4, P3 순으로 실행되며 각각 시각 150, 210, 330, 600, 900에 끝난다." loading="lazy" />
 
 - RR
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="라운드 로빈에서 최대 50씩 번갈아 실행한다. P2가 가장 먼저 끝나고 P4가 시각 900에 마지막으로 끝난다." loading="lazy" />
 
 - SRTF
 
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="SRTF에서 P1이 20만큼 실행된 뒤 P2, P5, P1의 남은 작업, P4, P3 순으로 실행된다." loading="lazy" />
 
 - 멀티 레벨 스케줄링
 
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="다단계 큐의 우선순위는 시스템 작업, 대화형 작업, 대화형 편집 작업, 일괄 처리 작업, 학생 작업 순으로 낮아진다." loading="lazy" />
 
 
 # 1.4.1 논리 메모리와 물리 메모리 (중요도 1)
@@ -150,7 +150,7 @@ background 큐: 응답 속도보다 성능을 중요시하는 프로세스
 - 실제 메모리 영역: 물리 메모리 영역 &rarr; 물리 주소
 - 메모리 관리 장치로 변환
 
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="CPU의 논리 주소를 MMU가 물리 주소로 바꾸고 RAM에서 해당 주소의 데이터를 CPU에 보낸다." loading="lazy" />
 
 # 1.4.2 연속 메모리 할당 (중요도 1)
 
@@ -160,11 +160,11 @@ background 큐: 응답 속도보다 성능을 중요시하는 프로세스
 - 외부 단편화: 고정 분할된 영역보다 큰 프로세스
 - 내부 단편화: 메모리 공간이 남는 경우
 
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="56MB를 8MB씩 분할하면 빈 공간이 8MB, 2MB, 4MB로 흩어져 10MB 프로세스를 할당할 수 없다." loading="lazy" />
 
 - 메모리 압축: 외부 단편화 문제를 해결하는 방법으로 흩어진 메모리 공간을 하나로 합치는 것
 
-<img src={figure11.src} alt="" loading="lazy" />
+<img src={figure11.src} width={figure11.width} height={figure11.height} alt="메모리 압축으로 연속된 14MB를 확보해 10MB 프로세스를 할당하고 4MB가 남는다." loading="lazy" />
 
 ## 가변 분할 방식
 
@@ -172,19 +172,19 @@ background 큐: 응답 속도보다 성능을 중요시하는 프로세스
 
 빈 메모리 공간을 차례대로 찾기
 
-<img src={figure12.src} alt="" loading="lazy" />
+<img src={figure12.src} width={figure12.width} height={figure12.height} alt="최초 적합 방식은 처음 발견한 18MB 빈 공간에 6MB 프로세스를 넣고 12MB를 남긴다." loading="lazy" />
 
 ### 2. 최적 적합
 
 가장 작은 메모리 공간을 찾기
 
-<img src={figure13.src} alt="" loading="lazy" />
+<img src={figure13.src} width={figure13.width} height={figure13.height} alt="최적 적합 방식은 18MB와 6MB 중 크기가 딱 맞는 6MB 빈 공간에 새 프로세스를 넣는다." loading="lazy" />
 
 ### 3. 최악 적합
 
 가장 큰 메모리 공간을 찾기
 
-<img src={figure14.src} alt="" loading="lazy" />
+<img src={figure14.src} width={figure14.width} height={figure14.height} alt="최악 적합 방식은 가장 큰 18MB 빈 공간에 6MB 프로세스를 넣고 12MB를 남긴다." loading="lazy" />
 
 # 1.4.3 비연속 메모리 할당 (중요도 3)
 
@@ -207,14 +207,14 @@ background 큐: 응답 속도보다 성능을 중요시하는 프로세스
 - 프로세스 크가가 페이지 수로 나누어 떨어지는지 보장 X &rarr; 내부 단편화 문제 발생 가능
 - 페이지 테이블을 저장할 추가 메모리 공간 필요
 
-<img src={figure15.src} alt="" loading="lazy" />
+<img src={figure15.src} width={figure15.width} height={figure15.height} alt="페이지 테이블이 논리 페이지 0, 1, 2, 3을 각각 물리 프레임 1, 4, 3, 7에 대응시킨다." loading="lazy" />
 
 ## 세그먼테이션
 
 - 프로세스의 메모리 영역을 논리적 단위인 세그먼트로 분할해 메모리 할당
 - 세그먼트 테이블: 세그먼트 번호를 인덱스로 사용, 시작 주소인 base와 길이인 limit가 저장됨
 
-<img src={figure16.src} alt="" loading="lazy" />
+<img src={figure16.src} width={figure16.width} height={figure16.height} alt="세그먼트 테이블에 각 영역의 길이와 시작 주소가 기록된다. 세그먼트 0은 주소 1400부터 길이 1000을 차지한다." loading="lazy" />
 
 ### 장점
 

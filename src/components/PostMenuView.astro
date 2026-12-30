@@ -24,7 +24,6 @@ const copy = getHomeCopy(locale);
 const postsCopy = copy.posts;
 const menuLabel = getPostMenuLabel(menu, locale);
 const posts: PublishedPost[] = await getPublishedPosts({ menu: menu.slug, locale });
-const emptyCode = `posts/${menu.slug}/<YYMMDD>-kebab-name/main.mdx`;
 ---
 
 <BlogLayout
@@ -38,7 +37,7 @@ const emptyCode = `posts/${menu.slug}/<YYMMDD>-kebab-name/main.mdx`;
       <h1>{menuLabel}</h1>
       <div class="section-actions">
         <span>{formatPostCount(locale, posts.length)}</span>
-        <PostSortControl copy={postsCopy.sort} />
+        {posts.length > 0 && <PostSortControl copy={postsCopy.sort} />}
       </div>
     </header>
 
@@ -50,10 +49,8 @@ const emptyCode = `posts/${menu.slug}/<YYMMDD>-kebab-name/main.mdx`;
         posts={posts}
         locale={locale}
         tagsLabel={postsCopy.tagsLabel}
-        labelMode="tag"
         emptyTitle={postsCopy.emptyMenu.title}
-        emptyCode={emptyCode}
-        emptyCodeSuffix={postsCopy.emptyMenu.codeSuffix}
+        allPostsLabel={postsCopy.emptyMenu.allPosts}
       />
     </section>
   </main>

@@ -62,7 +62,7 @@ int main() {
     std::cout << a << std::endl;
 }
 ```
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="초기화하지 않은 변수 a가 이번 실행에서는 0으로 출력된다." loading="lazy" />
 
 `a`에 아무 값도 넣지 않았음에도 `0`이 출력된다. int 생성자는 `a`가 선언되면서 정수형 `0`을 생성해서 `a`에 넣었다.
 
@@ -98,10 +98,10 @@ int main() {
 }
 ```
 `std::cout << p.x << std::endl;`에서 메인 함수에서 `p.x`로 접근하려고 한다. 위 코드를 실행하면 다음과 같은 에러가 발생한다.
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="main에서 Point의 private 멤버 x에 접근해 발생한 컴파일 오류" loading="lazy" />
 
 위 코드에서 `private`를 `public`으로 바꾸면 값이 출력된다.
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="멤버 x를 public으로 바꾼 뒤 출력된 값 16" loading="lazy" />
 
 <br />
 
@@ -201,7 +201,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="원의 넓이와 둘레가 각각 12.56이고 두 점의 좌표는 (3, 4)와 (100, 100)이다." loading="lazy" />
 
 ### 2) 다른 소스 파일
 다른 소스 파일에서 클래스 멤버 함수 동작을 구현할 때는 다음과 같이 한다.

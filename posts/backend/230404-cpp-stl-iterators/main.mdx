@@ -47,7 +47,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="콘솔에 16진수 0x10이 출력된 뒤 명령 프롬프트가 표시된다." loading="lazy" />
 
 ```cpp
 #include <iostream>
@@ -59,7 +59,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="스트림에 반복자를 직접 출력하려 하자 enable_if 관련 컴파일 오류로 빌드가 중단됐다." loading="lazy" />
 ChatGPT한테 표로 만들어 달라고 부탁했다.
 
 <table>
@@ -124,7 +124,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="세 원소 뒤에 범위 밖의 값 496까지 출력된 실행 사례" loading="lazy" />
 `i`가 `3`일때, 더미 값이 출력된다.
 이를 방지하기 위해 ranged-based-for문을 사용한다.
 <br />
@@ -147,7 +147,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="반복자의 끝 조건을 바르게 적용해 1, 2, 3만 출력한 결과" loading="lazy" />
 
 `for`문을 보면 `for(auto it: vec)`으로 표현했다.
 이때 일반 iterator와는 다른 성질을 보인다.
@@ -178,7 +178,7 @@ int main() {
 }
 ```
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="값을 복사한 변수만 증가시켜 원래 원소는 1, 2, 3으로 유지된다." loading="lazy" />
 
 이는 `&` 연산자로 변수 참조를 명시해주면 해결된다.
 
@@ -206,7 +206,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="참조를 통해 원소를 증가시키자 1, 2, 3이 2, 3, 4로 바뀐다." loading="lazy" />
 <br />
 
 ***
@@ -243,7 +243,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="map의 begin은 트리 반복자를, cbegin은 상수 트리 반복자를 반환한다." loading="lazy" />
 
 결과가 tree_iterator임에 주목하자.
 
@@ -269,7 +269,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="map 반복자에 정수를 더하는 연산자가 없어 컴파일에 실패한다." loading="lazy" />
 
 반면 `std::vector`의 경우 `+` 연산자가 지원된다.
 ```cpp
@@ -285,7 +285,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="벡터 반복자로 접근한 값 1과 3이 차례로 출력된다." loading="lazy" />
 iterator를 잘 활용하려면, container의 자료 구조를 파악해야 한다.
 <br />
 
@@ -331,7 +331,7 @@ int main() {
 }
 ```
 실행 결과는 다음과 같다.
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="반복자를 앞뒤로 이동해 aa, bbb, aa, c 순으로 접근한 뒤 끝까지의 거리 1을 출력한다." loading="lazy" />
 
 `std::next(it)`
 `it++`와 같은 역할이다.

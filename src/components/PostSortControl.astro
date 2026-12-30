@@ -11,7 +11,7 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<div class="post-sort" aria-label={copy.ariaLabel} data-post-sort>
+<div class="post-sort" role="group" aria-label={copy.ariaLabel} data-post-sort hidden>
   <span>{copy.label}</span>
   <button type="button" data-sort-direction="desc" aria-pressed="true">
     {copy.latest}
@@ -22,13 +22,11 @@ const { copy } = Astro.props;
 </div>
 
 <script>
-  const sortRoots = document.querySelectorAll("[data-post-sort]");
+  const root = document.querySelector<HTMLElement>("[data-post-sort]");
+  const list = document.querySelector<HTMLOListElement>("[data-post-list]");
 
   function applyPostSort(root: Element, direction: string) {
-    const list = document.querySelector("[data-post-list]");
-    if (!(list instanceof HTMLOListElement)) {
-      return;
-    }
+    if (!list) return;
 
     const items = Array.from(list.querySelectorAll(":scope > li"));
     const directionMultiplier = direction === "asc" ? 1 : -1;
@@ -54,7 +52,12 @@ const { copy } = Astro.props;
     });
   }
 
-  sortRoots.forEach((root) => {
+  if (root && list) {
+    if (new URLSearchParams(location.search).get("sort") === "asc") {
+      applyPostSort(root, "asc");
+    }
+    root.hidden = false;
+
     root.addEventListener("click", (event) => {
       if (!(event.target instanceof Element)) {
         return;
@@ -68,6 +71,36 @@ const { copy } = Astro.props;
       }
 
       applyPostSort(root, direction);
+      const url = new URL(location.href);
+      if (direction === "asc") url.searchParams.set("sort", direction);
+      else url.searchParams.delete("sort");
+      history.replaceState({ ...history.state, returnTo: null }, "", url);
     });
-  });
+
+    list.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest("a");
+      if (!link) return;
+      const returnTo = {
+        index: Array.from(list.querySelectorAll("a")).indexOf(link),
+        href: link.href,
+        top: link.getBoundingClientRect().top,
+      };
+      history.replaceState({ ...history.state, returnTo }, "");
+    });
+
+    // Native history scroll restoration runs after pageshow and may use the
+    // original (unsorted) document. Anchor the next frame to the same card.
+    window.addEventListener("pageshow", () => {
+      const saved = history.state?.returnTo;
+      if (!saved) return;
+      history.replaceState({ ...history.state, returnTo: null }, "");
+      const link = list.querySelectorAll("a")[saved.index];
+      if (link?.href !== saved.href) return;
+      requestAnimationFrame(() => {
+        link.focus({ preventScroll: true });
+        window.scrollBy({ top: link.getBoundingClientRect().top - saved.top, behavior: "instant" });
+      });
+    });
+  }
 </script>

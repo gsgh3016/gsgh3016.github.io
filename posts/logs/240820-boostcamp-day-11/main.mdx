@@ -34,10 +34,10 @@ import figure2 from "./images/02.png";
 - 이산형 데이터: 구간형(온도, 시간), 비율형(인구수, 횟수) &rarr; skewness, kurtosis 등의 척도로 분석 가능
 
 - 정규화 vs 표준화 기준: 데이터의 범위가 중요하거나, 분포가 균일하지 않은 경우 &rarr; 정규화, 데이터가 정규분포를 따르거나 서로 다른 단위 혹은 크기를 가지고 있을 때 &rarr; 표준화
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="대칭 분포는 평균, 중앙값, 최빈값이 같다. 양의 왜도에서는 평균이 중앙값보다 크고 음의 왜도에서는 작다." loading="lazy" />
 - negative skewness: square/power trans, exponential trans
 - positive skewness: log, sqrt trans &rarr; 0 이상 혹은 양수라는 조건 ++ Box-Cox trans
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="박스·콕스 변환은 람다가 0이면 log(x), 그 외에는 x의 람다 제곱에서 1을 빼고 람다로 나눈 값이다." loading="lazy" />
 
 - 결측치 비율에 따른 EDA
 	결측치가 과반수인 경우: 데이터 유무만 사용 or 해당 열 제외

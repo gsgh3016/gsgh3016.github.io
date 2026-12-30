@@ -19,7 +19,7 @@ import figure1 from "./images/01.png";
 	\* 메모리 연속성이 확실하고 성능이 중요하면 view, 안전하게는 reshape
 - 연산자 vs 연산자_: 전자는 연산 결과 새로운 객체 반환, 후자는 in-place 연산이다. 전자는 autograd와 호환성, 후자는 메모리 사용량에 강점을 보인다.
 - 대칭 이동 연산의 경우 다음 행렬을 곱하는 위치에 따라 달라진다. (아래 예시는 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3&#92;times3</annotation></semantics></math>)
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="3차 정사각행렬 J₃의 세 행은 각각 (0, 0, 1), (0, 1, 0), (1, 0, 0)이다." loading="lazy" />
 \* x축 대칭: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>x</mi></msub><mo>=</mo><msub><mi>J</mi><mn>3</mn></msub><mi>A</mi></mrow><annotation encoding="application/x-tex">A&#95;x = J&#95;3 A</annotation></semantics></math>
 \* y축 대칭: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>y</mi></msub><mo>=</mo><mi>A</mi><msub><mi>J</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">A&#95;y = A J&#95;3</annotation></semantics></math>
 

@@ -6,24 +6,30 @@ import {
   getHomeCopy,
   type Locale,
 } from "../i18n";
-import { getPublishedPosts, type PublishedPost } from "../lib/posts";
+import { getPublishedPosts, getLocalizedPostEntry, type PublishedPost } from "../lib/posts";
 import PostCardList from "./PostCardList.astro";
 import PostSortControl from "./PostSortControl.astro";
 
 interface Props {
   locale?: Locale;
+  tag?: string;
+  availableLocales?: Locale[];
 }
 
-const { locale = defaultLocale } = Astro.props;
+const { locale = defaultLocale, tag, availableLocales } = Astro.props;
 const copy = getHomeCopy(locale);
 const postsCopy = copy.posts;
-const allMenuLabel = copy.categories[0]?.label ?? postsCopy.indexTitle;
-const posts: PublishedPost[] = await getPublishedPosts({ locale });
+const allMenuLabel = tag ? `#${tag}` : copy.categories[0].label;
+const allPosts: PublishedPost[] = await getPublishedPosts({ locale });
+const posts = tag
+  ? allPosts.filter((post) => getLocalizedPostEntry(post, locale).data.tags.includes(tag))
+  : allPosts;
 ---
 
 <BlogLayout
   title={`${allMenuLabel}${postsCopy.menuPageTitleSuffix}`}
-  description={postsCopy.indexDescription}
+  description={tag ? `${postsCopy.tagsLabel} · ${tag}` : postsCopy.indexDescription}
+  availableLocales={availableLocales}
   bodyClass="listing-page"
   locale={locale}
 >
@@ -32,7 +38,7 @@ const posts: PublishedPost[] = await getPublishedPosts({ locale });
       <h1>{allMenuLabel}</h1>
       <div class="section-actions">
         <span>{formatPostCount(locale, posts.length)}</span>
-        <PostSortControl copy={postsCopy.sort} />
+        {posts.length > 0 && <PostSortControl copy={postsCopy.sort} />}
       </div>
     </header>
 
@@ -44,7 +50,7 @@ const posts: PublishedPost[] = await getPublishedPosts({ locale });
         posts={posts}
         locale={locale}
         tagsLabel={postsCopy.tagsLabel}
-        labelMode="menu"
+        showCategory
         emptyTitle={postsCopy.emptyAll.title}
         emptyDescription={postsCopy.emptyAll.description}
       />

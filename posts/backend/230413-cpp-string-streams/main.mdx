@@ -27,7 +27,7 @@ import figure11 from "./images/11.png";
 ***
 # 1. `<sstream>`
 ## 1-1  `std::stringstream`
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="ios_base와 basic_ios에서 갈라진 입력·출력 스트림이 basic_iostream에서 합쳐지고 basic_stringstream이 이를 상속한다." loading="lazy" />
 `stringstream` 클래스는(자식 클래스) `iostream`를 상속받아서(부모 클래스) `iostream` 메소드를 전부 사용할 수 있다. 하지만 클래스 상속만 이루어지기 때문에 `<sstream>` 헤더만 include 한다고 `<iostream>` 헤더가 include 되지는 않는다.
 
 `std::istringstream`과 `std::ostringstream`도 있는데 부모 클래스가 각각 `std::istream`, `std:ostream`이라 쓰임이 보다 한정적이다. 이번 포스팅에서는 `std::stringstream`을 중점적으로 서술한다.
@@ -37,19 +37,19 @@ import figure11 from "./images/11.png";
 ## 1-2 상속 받은 클래스
 `std::iostream`을 상속받아서 멤버 함수와 `std::iostream`의 부모 클래스, 그 위 부모 클래스들의 멤버 함수 모두 사용가능하다.
 ### `std::istream`
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="basic_istream에서 상속한 get, getline, read 등의 입력 함수와 입력 위치 조정 함수" loading="lazy" />
 `get`과 `getline`이 보이는데 `<string>` 헤더에 선언된 `std::getline`와 다르다. `std::istream::getline`은 `char*`이 argument로 들어가는 반면, `std::getline`은 stream이 argument로 들어간다. `char*`는 modern C++ 스타일이 아니므로 자세하게 짚지 않고 넘어가겠다.
 [get](https://en.cppreference.com/w/cpp/io/basic_istream/get)
 [getline](https://en.cppreference.com/w/cpp/io/basic_istream/getline)
 
 ### `std::ostream`
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="basic_ostream에서 상속한 put, write, flush 등의 출력 함수와 출력 위치 조정 함수" loading="lazy" />
 
 ### `std::ios`
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="basic_ios에서 상속한 스트림 상태 확인, 서식 설정, 예외 처리 함수" loading="lazy" />
 
 ### `std::ios_base`
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="ios_base에서 상속한 출력 정밀도, 필드 폭, 로케일 설정 함수" loading="lazy" />
 
 <br />
 
@@ -70,7 +70,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="문자열 스트림에 이어 쓴 Hello World가 한 줄로 출력된다." loading="lazy" />
 <br />
 
 ***
@@ -121,7 +121,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="공백을 기준으로 나뉜 Split, this, string이 한 단어씩 세 줄에 출력된다." loading="lazy" />
 ```cpp
 std::stringstream ss(inputStr);
 ```
@@ -130,7 +130,7 @@ std::stringstream ss(inputStr);
 std::cout << ss.str() << std::endl;
 // ss.str() -> ss.rdbuf()도 가능.
 ```
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="스트림 전체를 읽어 Split this string이 한 줄로 출력된다." loading="lazy" />
 이런 결과가 출력된다.
 <br />
 
@@ -151,7 +151,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="문자 i를 구분자로 사용해 spl, t th, s str, ng가 차례로 출력된다." loading="lazy" />
 여기서 유의해야 할 점은 `std::getline()`에서 구분자는 `char`형 변수만 들어갈 수 있다. 이말은 `std::getline()`에서는 구분자를 여러 가지로 설정할 수 없다는 뜻이다. 만약 구분자가 문자열일 경우, 다음과 같은 코드로 해결할 수 있다.
 ```cpp
 #include <iostream>
@@ -180,7 +180,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="분리한 과일 이름 apple, orange, banana, pineapple, mango가 한 줄씩 출력된다." loading="lazy" />
 위 코드를 간단하게 보면, `std::getline()`과 `std::string::erase()`, `std::remove()`로 문자열을 자르고 있다.
 `<algorithm>` 헤더의 `std::remove()`는 제거한 위치 바로 뒤 위치를 return해, `std::string::erase()`는 제거한 뒤 위치에 있는 모든 문자를 지운다. `문자열|delimiter|문자열`일 경우 `delimiter` 뒤 문자열은 `while`문이 돌아가면서 다음 타겟이 되기 때문이다.
 <br />
@@ -210,5 +210,5 @@ int main() {
     return 0;
 }
 ```
-<img src={figure11.src} alt="" loading="lazy" />
+<img src={figure11.src} width={figure11.width} height={figure11.height} alt="정밀도 설정에 따라 같은 수가 첫 줄에 3.14159, 둘째 줄에 3.14로 출력된다." loading="lazy" />
 `std::cout`을 `std::fixed`와 `std::setprecision`으로 소수점 자리를 고정한 것처럼, `std::stringstream`도 소수점 자리를 고정할 수 있다. `std::iostream`을 상속받았기 때문이다.

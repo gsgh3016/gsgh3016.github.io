@@ -25,6 +25,7 @@ const alternateBaseUrl = Astro.site ?? "https://gsgh3016.github.io";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={home.metaDescription} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, alternateBaseUrl)} />
     {
       pageLocaleOptions.map((option) => (
         <link

@@ -57,7 +57,7 @@ python, javascript 등 스크립트 언어에서는 사용자가 직접 메모�
 
 #### 표시하고 쓸기(mark and sweep) 기법
 
-<img src={figure1.src} alt="mark &amp; sweep gif" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="mark &amp; sweep gif" loading="lazy" />
 
 1. 할당된 메모리 영역에서 1비트만 표시 영역으로 남겨둔다
 2. 표시 단계에서 접근 가능한 객체를 모두 "사용 중"으로 표시한다.
@@ -70,7 +70,7 @@ python, javascript 등 스크립트 언어에서는 사용자가 직접 메모�
 
 #### 삼색 표시(tri-color mark) 기법
 
-<img src={figure2.src} alt="tri-color mark gif" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="tri-color mark gif" loading="lazy" />
 
 1. 접근 불가능 객체를 흰색, 검사 안한 객체를 회색, 흰색이 아닌 객체를 검은 색으로 표시한다. GC 시작 시 root 변수가 가리키는 객체는 회색으로, 그 외 모든 객체는 흰색으로 표시한다.
 2. 회색 객체를 모두 검은 색으로 표시하고 이들이 가리키는 객체를 회색으로 표시한다.
@@ -141,7 +141,7 @@ list_traverse(PyListObject *o, visitproc visit, void *arg)
 
 
 ## Python-level에서 보기
-이번에는 조금 추상화된 객체에서 순환 참조를 살펴보자. [Python Developer's Guide](https://devguide.python.org/internals/garbage-collector/)를 참고했다. 위 블로그에서 4개 예시를 보여준다.
+이번에는 조금 추상화된 객체에서 순환 참조를 살펴보자. [CPython 가비지 컬렉터 문서](https://github.com/python/cpython/blob/main/InternalDocs/garbage_collector.md)를 참고했다. 위 문서에서 4개 예시를 보여준다.
 
 1. 예외 처리: `__traceback__` 내부에서 접근하여 자체 예외를 다시 접근할 수 있다.
 2. 모듈 수준의 함수: `__globals__` 딕셔너리에 모듈 함수 이름으로 자신을 참조할 수 있다.
@@ -187,19 +187,19 @@ unreachable: 1
 
 `sys.getrefcount(obj)`는 참조 카운트 + 1 만큼 반환한다. 그럼에도 `Link`로 생성된 객체들이 예상 숫자 + 1 만큼 반환되는 걸 볼 수 있다. 이는 `sys.getrefcount()`의 인자로 넘어가면서 한 번 더 참조되어 그렇다. 위 코드를 그림으로 살펴보면 다음과 같다.
 
-<img src={figure3.src} alt="fig 1" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="fig 1" loading="lazy" />
 
 GC 스캔은 객체의 참조 카운트가 0이 될 때까지 모든 객체의 참조 카운트를 1씩 감소하며 동작한다.
 
-<img src={figure4.src} alt="fig 2" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="fig 2" loading="lazy" />
 
 이들 중 link 3과 link 4는 참조 카운트가 0이 된 객체가 참조하고 있으므로 접근 불가 객체라고 _임시_ 판단한다.
 
-<img src={figure5.src} alt="fig 3" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="fig 3" loading="lazy" />
 
 하지만 외부 변수 A는 link 1을 가리키고 있어 접근 가능한 객체이다. 이 때 link 1이 가리키는 link 2 또한 접근 가능하고 따라서 link 3도 접근 가능하다.
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="외부 변수 A가 가리키는 순환 구조의 링크 1~3은 접근 가능하고 자신만 참조하는 링크 4는 접근할 수 없다." loading="lazy" />
 
 ## Cyclic GC에서 한계
 조금만 생각해보면 이런 GC 방식은 매우 느리다는 걸 알 수 있다. 만약 이런 linked list의 노드가 수 만 개가 된다면? 실제로 파이썬의 built-in list 자료형은 더블 포인터로 구현되어 있다. 이 말은 각 요소가 연속된 메모리 공간에 할당된 것이 아닌, paging된 메모리에 할당되었음을 알 수 있다. 위 방법만 사용하면 **모든** 객체에서 reference graph를 그리며 접근 불가능한 cycle을 찾아야 하므로 메모리 해제가 느리게 일어난다.

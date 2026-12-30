@@ -22,7 +22,7 @@ import figure6 from "./images/06.png";
 본사에서는 출퇴근이 왕복 1시간 조금 더 걸렸지만, 파견을 나가니 3배가 됐다.
 본디 퇴근 후 꾸준히 블로그 포스팅하고자 마음 먹었지만 퇴근하고 나면 녹초가 됐다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="퇴근길 지하철 안에 승객들이 빽빽이 들어찬 모습" loading="lazy" />
 
 정상참작 바랍니다.
 
@@ -36,7 +36,7 @@ import figure6 from "./images/06.png";
 
 ## 처음 부딪힌 어려움
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="여러 인물이 등장하며 악당의 출현을 알리는 만화 장면" loading="lazy" />
 
 담당자에게 데이터를 전달 받았다.
 전달 받은 데이터는 2가지 종류였다.
@@ -52,7 +52,7 @@ import figure6 from "./images/06.png";
 
 거의 1주일 넘게 MyBatis와 맞서 싸웠다.
 SQLAlchemy나 JPA와 같은 ORM은 들어봤는데 MyBatis가, 그것도 뷰 쿼리에 등장해 당황했다.
-```MyBatis
+```xml
 <foreach item="item" index="index" collection="list"
 	open="ID in (" separator="," close=")" nullable="true">
     #{item}
@@ -98,7 +98,7 @@ Rule-base 코드 컬럼 필터링은 결국 제외했다.
 
 ## 검증과 개선
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="성공에 이르는 길을 곧은 상승선으로 예상하지만 실제로는 여러 차례 얽히고 돌아간다는 그림" loading="lazy" />
 
 ### 모델 변경
 
@@ -129,7 +129,7 @@ vllm serve Qwen/Qwen2-7B-Instruct \
 
 처음 조합은 Supervisor-worker 패턴 기반 계층적 아키텍쳐를 가져갔다.
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="관리자가 조사팀의 검색·수집 작업과 문서 작성팀의 집필·기록·차트 생성을 조율하는 구조" loading="lazy" />
 
 왜냐? 도메인 분석과 DBA 역할을 세분화하고 싶었다.
 당연히 금융 도메인 분석에서 헤맬 것이고 날짜에 민감하고 SQL 문 생성 이후에도 Tool Calling이 여럿 필요할 거고...
@@ -160,7 +160,7 @@ enum 형식으로 value 값을 일부 강제한 것이 유효했다.
 
 ## 개인적 성장
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="성장하기 위해 무모한 업무에 도전했다고 외치는 만화 장면" loading="lazy" />
 
 자기 능력에 150%를 목표로 잡으면 120%를 달성하면서 성장하지 않을까?
 라는 번아웃이 오기 딱 좋은 마인드로 살고 있다.
@@ -180,6 +180,6 @@ enum 형식으로 value 값을 일부 강제한 것이 유효했다.
 
 이제 다음 무모한 모험을 하러 다시 떠나야겠다 :)
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="밀짚모자를 쓴 주인공이 활짝 웃으며 다음 모험을 준비하는 모습" loading="lazy" />
 
 언젠간 해적왕이 될테니깐!

@@ -21,13 +21,13 @@ import figure4 from "./images/04.png";
 
 간단하게 생각하면 엔드포인트에 따라 요청을 분리할 수 있다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="모델 1에서 클라이언트가 사용자, 게시판, 댓글 JSP에 개별 요청을 보내고 JSP가 화면과 DB 처리를 함께 담당한다." loading="lazy" />
 
 하지만 위와 같은 모델의 문제점은 단일 진입점이 없어 클라이언트 요청을 1차적으로 처리할 수 없다. 그래서 서블릿 객체에 대해 공통 처리를 담당하고 그에 따른 요청을 분기하는 모델을 다음과 같이 생각할 수 있다.
 
 # 프론트 컨트롤러 패턴
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="모델 2에서 프론트 컨트롤러 서블릿이 요청을 받아 사용자, 게시판, 댓글 JSP 중 하나로 보낸다." loading="lazy" />
 
 위와 같은 디자인 패턴을 프론트 컨트롤러 패턴이라고 한다. `HttpServlet`을 상속한 `FrontController` 객체를 만들면 다음과 같다.
 
@@ -87,7 +87,7 @@ req.getRequestDispatcher("/WEB-INF/views/user.jsp").forward(req, resp);
 - **V**iew: 사용자에게 보여지는 UI 부분을 맡는다.
 - **C**ontroller: 클라이언트 요청을 모델과 뷰 부분으로 적절하게 라우팅한다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="MVC에서 컨트롤러는 요청과 응답을 조율하고 뷰는 화면을, 모델은 DB와 서비스 처리를 담당한다." loading="lazy" />
 
 이런 MVC 패턴도 크게 2가지 단점이 있다.
 
@@ -100,7 +100,7 @@ req.getRequestDispatcher("/WEB-INF/views/user.jsp").forward(req, resp);
 
 프론트 컨트롤러와 MVC 패턴/구조를 합치면 요청의 엔드포인트에 따라 컴포넌트가 달라질 수 있다. 즉, 한 어플리케이션에서 여러가지 MVC 구조가 하부 구조로 구성될 수 있다는 말이다. 보통 DB 테이블 마다 MVC가 생긴다.
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="사용자와 게시판 요청을 각각 별도의 MVC 구조가 받아 해당 테이블에 접근하는 예" loading="lazy" />
 
 클라이언트 요청을 최초로 프론트 컨트롤러가 처리하고 해당하는 적절한 컨트롤러(이 경우 MVC 구조의 컨트롤러)를 요청한다. 컨트롤러가 데이터를 요청하면 모델이 DB에서 데이터를 request에 저장한다. 이때 request 데이터를 유지하려면 `RequestDispatcher`를 사용하여 유지해야 한다. 사용자에게 응답 시 View를 찾아 응답한다. 데이터 요청 없이 단순한 정적 페이지를 요청하는 경우 바로 View 응답을 보내면 되지만, 데이터를 담아 응답하는 경우 `RequestDispatcher`에 담긴 데이터를 꺼내 응답한다.
 

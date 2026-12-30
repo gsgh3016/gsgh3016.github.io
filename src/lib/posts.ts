@@ -89,7 +89,6 @@ export interface PublishedPost {
   datePrefix: string;
   formattedDate: string;
   compactDate: string;
-  firstTag: string;
 }
 
 interface ParsedPostEntry {
@@ -107,7 +106,6 @@ export interface LocalizedPostMeta {
   summary: string;
   tags: string[];
   menuLabel: string;
-  firstTag: string;
   formattedDate: string;
   compactDate: string;
 }
@@ -160,6 +158,14 @@ function getDateTimeParts(date: Date) {
 
 function validatePostEntryIdentity(parsed: ParsedPostEntry) {
   const { datePrefix, entry, menuSlug } = parsed;
+
+  if (!entry.data.draft && !entry.body?.trim()) {
+    throw new Error("공개 게시물 본문이 비어 있습니다: " + entry.id);
+  }
+
+  if (entry.data.heroImage && !entry.data.heroImage.src) {
+    throw new Error("게시물 대표 이미지를 불러올 수 없습니다: " + entry.id);
+  }
 
   if (entry.data.menu !== menuSlug) {
     throw new Error(
@@ -286,7 +292,6 @@ function normalizePosts(entries: CollectionEntry<"posts">[]): PublishedPost[] {
     }
 
     const { datePrefix, entry, fileName, menuSlug, routeSlug, sourcePath } = group.base;
-    const firstTag = entry.data.tags[0] ?? getPostMenuLabel(getPostMenu(menuSlug));
 
     return {
       entry,
@@ -301,7 +306,6 @@ function normalizePosts(entries: CollectionEntry<"posts">[]): PublishedPost[] {
       datePrefix,
       formattedDate: formatPostDate(entry.data.date, "ko"),
       compactDate: formatCompactDate(entry.data.date),
-      firstTag,
     };
   });
 }
@@ -321,7 +325,8 @@ export async function getPublishedPosts(
     })
     .sort(
       (left, right) =>
-        right.entry.data.date.getTime() - left.entry.data.date.getTime() ||
+        getLocalizedPostEntry(right, locale).data.date.getTime() -
+          getLocalizedPostEntry(left, locale).data.date.getTime() ||
         getLocalizedPostMeta(left, locale).title.localeCompare(
           getLocalizedPostMeta(right, locale).title,
           locale,
@@ -352,7 +357,6 @@ export function getLocalizedPostMeta(
     summary: localizedEntry.data.summary,
     tags,
     menuLabel,
-    firstTag: tags[0] ?? menuLabel,
     formattedDate: formatPostDate(localizedEntry.data.date, locale),
     compactDate: formatPostDate(localizedEntry.data.date, locale, "compact"),
   };

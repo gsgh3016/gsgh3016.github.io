@@ -1,6 +1,8 @@
 ---
-import { type Locale } from "../i18n";
+import { getLocalizedPath, type Locale } from "../i18n";
+import PostTags from "./PostTags.astro";
 import {
+  getLocalizedPostEntry,
   getLocalizedPostMeta,
   getPostUrl,
   type PublishedPost,
@@ -10,22 +12,20 @@ interface Props {
   posts: PublishedPost[];
   locale: Locale;
   tagsLabel: string;
-  labelMode: "menu" | "tag";
+  showCategory?: boolean;
   emptyTitle: string;
   emptyDescription?: string;
-  emptyCode?: string;
-  emptyCodeSuffix?: string;
+  allPostsLabel?: string;
 }
 
 const {
   posts,
   locale,
   tagsLabel,
-  labelMode,
+  showCategory,
   emptyTitle,
   emptyDescription,
-  emptyCode,
-  emptyCodeSuffix,
+  allPostsLabel,
 } = Astro.props;
 ---
 
@@ -34,27 +34,22 @@ const {
     <ol class="post-card-list" data-post-list>
       {posts.map((post: PublishedPost) => {
         const postMeta = getLocalizedPostMeta(post, locale);
-        const eyebrow = labelMode === "menu" ? postMeta.menuLabel : postMeta.firstTag;
-
+        const date = getLocalizedPostEntry(post, locale).data.date.toISOString();
         return (
-          <li data-post-date={post.entry.data.date.toISOString()}>
+          <li data-post-date={date}>
+            <time class="post-card-date" datetime={date}>{postMeta.compactDate}</time>
+            {showCategory && (
+              <a class="post-category" href={getLocalizedPath(`/posts/${post.menu.slug}/`, locale)}>
+                {postMeta.menuLabel}
+              </a>
+            )}
             <a class="post-card" href={getPostUrl(post, locale)}>
-              <div class="post-card-date">
-                <time datetime={post.entry.data.date.toISOString()}>
-                  {postMeta.compactDate}
-                </time>
-              </div>
               <div class="post-card-copy">
-                <span>{eyebrow}</span>
-                <h3>{postMeta.title}</h3>
+                <h2>{postMeta.title}</h2>
                 <p>{postMeta.summary}</p>
-                <ul aria-label={tagsLabel}>
-                  {postMeta.tags.map((tag: string) => (
-                    <li>{tag}</li>
-                  ))}
-                </ul>
               </div>
             </a>
+            <PostTags locale={locale} tags={postMeta.tags} label={tagsLabel} />
           </li>
         );
       })}
@@ -62,16 +57,8 @@ const {
   ) : (
     <div class="empty-panel">
       <h2>{emptyTitle}</h2>
-      {
-        emptyCode ? (
-          <p>
-            <code>{emptyCode}</code>
-            {emptyCodeSuffix}
-          </p>
-        ) : (
-          <p>{emptyDescription}</p>
-        )
-      }
+      {emptyDescription && <p>{emptyDescription}</p>}
+      {allPostsLabel && <a href={getLocalizedPath("/posts/", locale)}>{allPostsLabel}</a>}
     </div>
   )
 }

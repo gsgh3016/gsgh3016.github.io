@@ -20,7 +20,7 @@ import figure2 from "./images/02.png";
 # 13:00 ~ 16:00
 
 OutputFixingParser를 활용하면 더 안전하게 파싱할 수 있다는 걸 발견했다. 처음에는 Langchain 말고 openai 모듈을 사용하려고 했었다. 파이프라이닝 중간을 interrupt하기 위해서는 좀 더 낮은 레벨의 스키마를 사용해야 한다고 판단했었다. 하지만 막상 사용해보니 파싱 과정이 복잡했고, 변경도 까다로웠다. Langchain 공식 문서를 쭉 훑어보다가 OutputFixingParser를 발견했고 적용하니 정상적으로 실험을 할 수 있었다. 최초로 정상적인 실험을 마치니 결과가 예상과 전혀 다르게 나왔다.
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="문제 유형별 개수는 사실 확인 약 1,220건, 연결형 추론 약 550건, 도출형 추론 약 150건, 논리적 추론 약 100건이다." loading="lazy" />
 
 문제 데이터를 직접 살펴보면 배경지식이 필요한 경우가 매우 많았는데, 단순한 사실 확인 유형이 가장 많은게 이해가 되지 않았다. 프롬프트와 유형 분류를 다시 고민했다.
 
@@ -29,6 +29,6 @@ OutputFixingParser를 활용하면 더 안전하게 파싱할 수 있다는 걸 
 리팩토링 PR 리뷰하면서 많은 내용을 배웠다. PreTrainedTokenizer와 PreTrainedTokenizerFast의 차이점은 이전 프로젝트로 얄팍하게 배웠었다. 전자는 파이썬으로 구동되고, 후자는 Rust로 작성된 코드로 돌아간다는 차이점이었다. 리팩토링 PR에서 커밋 기록을 보니, 타입 힌트를 PreTrainedTokenizerFast로 명시했다. 이유는 .vocab 린트가 PreTrainedTokenizer에는 적용되지 않기 때문이었다. 리뷰를 하면서 PreTrainedTokenizerFast를 호출하면 해당하는 토크나이저가 없는 경우에는 PreTrainedTokenzier 형식으로 로드한다는 점을 알게 됐다.
 
 문제 유형 분류 기준을 좀 더 명확하게 설정했다. 설정한 기준은 다음과 같다.
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="지문만으로 풀 수 있으면 사실 확인, 추가 지식이 필요하면 연결형 추론, 연산이나 논리가 필요하면 논리적 추론, 그 외에는 도출형 추론으로 분류한다." loading="lazy" />
 
 위 분류 기준을 사용해 ToT를 적용해서 프롬프트를 다시 설계하고 실험을 돌리고 있다. 실험 결과는 역시 사실 확인 문항이 많이 나왔는데, 자세히 살펴보니 신문 기사를 그대로 크롤링해오고 기사 네용을 묻는 문항이 많았다. 위 기준에 따라 연결형 추론과 도출형 추론이 좀 애매하게 분류가 되긴했지만, 나름 괜찮은 결과라고 생각이 들어 PR을 날렸다.

@@ -6,12 +6,6 @@ interface NavigationItem {
   href: string;
 }
 
-interface DocumentLink {
-  label: string;
-  href: string;
-  download: string;
-}
-
 interface LocaleOption {
   locale: string;
   label: string;
@@ -27,6 +21,7 @@ interface HomeCopy {
   categoryNavLabel: string;
   directActionsLabel: string;
   languageToggleLabel: string;
+  languageUnavailableLabel: string;
   brandMark: string;
   categories: readonly NavigationItem[];
   directActions: {
@@ -38,15 +33,14 @@ interface HomeCopy {
   };
   menu: {
     buttonLabel: string;
-    href: string;
   };
   hero: {
     kicker: string;
     title: readonly string[];
     lede: string;
-    documentLabel: string;
+    actionsLabel: string;
   };
-  documents: readonly DocumentLink[];
+  actions: readonly NavigationItem[];
 }
 
 interface Props {
@@ -72,19 +66,13 @@ const { activeLocale, home, localeOptions } = Astro.props;
       </h1>
       <p class="hero-lede">{home.hero.lede}</p>
 
-      <div class="hero-actions" aria-label={home.hero.documentLabel} data-no-ripple>
+      <nav class="hero-actions" aria-label={home.hero.actionsLabel} data-no-ripple>
         {
-          home.documents.map((document) => (
-            <a
-              class="document-action"
-              href={document.href}
-              download={document.download}
-            >
-              {document.label}
-            </a>
+          home.actions.map((action) => (
+            <a class="hero-action" href={action.href}>{action.label}</a>
           ))
         }
-      </div>
+      </nav>
     </div>
   </section>
 </main>

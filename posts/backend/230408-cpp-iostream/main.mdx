@@ -42,7 +42,7 @@ input/output은 대상이 키보드(input)와 모니터(output)일수도, 파일
 그리고 그 '무엇의 흐름'은 buffer라는 중간 객체로 표현된다. 마치 시냇물에 손을 넣어서 흐름이 느껴지는 것과 같다.
 
 이러한 내용을 도식화 하면 다음과 같다.
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="입력 원본에서 스트림 버퍼를 거쳐 목적지로 데이터가 전달되는 구조" loading="lazy" />
 처음에 표시한 Hello World 프로그램을 살펴보자.
 > `std::cout << "Hello World" << std::endl;`
 
@@ -54,7 +54,7 @@ input/output은 대상이 키보드(input)와 모니터(output)일수도, 파일
 # 2. `iostream`
 ## 2-1 `iostream` 개요
 stream중 가장 많이 쓰이는 `iostream`을 살펴보자.
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="ios_base, ios에서 istream과 ostream이 갈라지고 iostream이 두 클래스를 상속하는 구조" loading="lazy" />
 
 `iostream`(입출력 스트림)은 `fstream`(파일 스트림)의 부모 클래스(상속함)이며 `istream`(입력 스트림)과 `ostream`(출력 스트림)의 자식 클래스(상속 받음)이다.
 
@@ -72,7 +72,7 @@ stream중 가장 많이 쓰이는 `iostream`을 살펴보자.
 [ostream cppreference 문서](https://en.cppreference.com/w/cpp/header/ostream)
 
 Functions - manipulator를 보면 많은 키워드가 보인다.
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="줄바꿈과 함께 비우는 endl, 널 문자를 쓰는 ends, 버퍼만 비우는 flush 등 출력 조작자 비교" loading="lazy" />
 
 이 중 `endl`과 `flush`를 주목해보자.
 `flush`는 출력 버퍼를 쏟아서 비워내는 행위이다.
@@ -86,7 +86,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="flush 뒤에 줄을 바꾸지 않고 이어서 출력한 뒤 마지막에 줄바꿈한 콘솔" loading="lazy" />
 콘솔 창을 보면 새로운 빈 줄이 생겼음을 알 수 있다.
 
 지금은 큰 문제가 없지만, `std::endl`보단 `\n`으로 줄 바꿈이 성능 측면에서는 권장된다.

@@ -16,7 +16,7 @@ import figure1 from "./images/01.png";
 score function의 분산 혹은 negative log likelihood의 expected Hessian으로 정의된다.
 ## 인사이트
 - ReLU를 사용한 레이어에서 다음 특징을 만족한다.
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="ReLU를 거친 l번째 층의 입력 x의 제곱 기댓값은 이전 층 출력 y의 분산의 절반이다." loading="lazy" />
 - 원래 논문에 소개된 카이밍 초기화는 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">&#92;sqrt&#123;2/n&#125;</annotation></semantics></math> 꼴인데, [파이토치 레포의 이슈](https://github.com/pytorch/pytorch/issues/57109)를 확인하면 왜 2가 5로 바뀌었는지 알 수 있다.
 
 # 좋았던 점

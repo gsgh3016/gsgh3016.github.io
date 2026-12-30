@@ -33,7 +33,7 @@ ELMo, GPT: 단방향 모델 ↔ BERT: 양방향 문맥을 동시에 고려. 라�
     - ELMo: 좌-우 단방향을 따로 학습한 후 결합 (further reading)
     - GPT: 왼쪽 → 오른쪽 문맥만 학습 (further reading)
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="BERT의 양방향 트랜스포머, GPT의 단방향 트랜스포머, ELMo의 양방향 LSTM 구조 비교" loading="lazy" />
 
 BERT는 출력 레이어만 추가하면 파인 튜닝 가능 → 다양한 NLP 작업에서 SOTA. QA, Language Inference. 작업에 따라 모델 구조를 새로 설계할 필요가 없음
 
@@ -71,7 +71,7 @@ BERT → 직관적이고 성능이 우수함
 
     즉, 데이터에서는 모델이 이해할 수 있는 형태로 데이터를 변환하는 행위를 Representation이라고 한다.
 
-    https://paperswithcode.com/task/representation-learning
+    [Representation Learning: A Review and New Perspectives](https://arxiv.org/abs/1206.5538)
 
     Representation Learning이란, 비정제 데이터에서 패턴을 추출해서 모델이 쉽고 작업하기 간편한 표현(바로 위에서 말하는)을 만들어내는 작업.
 
@@ -224,7 +224,7 @@ feature 기반 접근 방식처럼 비지도 파인 튜닝 접근 방식도 레�
 
 # 3. BERT
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="BERT가 마스킹과 다음 문장 예측으로 사전 학습한 뒤 분류·질의응답 등에 맞춰 출력층을 바꾸는 과정" loading="lazy" />
 
 pre-training + fine-tuning 구성
 
@@ -254,7 +254,7 @@ BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)
 
 양방향 트랜스포머: Transformer Encoder, 단방향 트랜스포머: Transformer Decoder
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="각 토큰의 입력 벡터는 토큰, 문장 구분, 위치 임베딩의 합이다." loading="lazy" />
 
 ### Input/Output Representations
 
@@ -308,13 +308,13 @@ MLM 마지막 은닉 벡터 → 소프트맥스 층으로 전달
 2. 10%는 무작위 토큰으로 대체
 3. 10%는 그대로 둠
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="선택한 토큰 중 80%는 마스크로, 10%는 임의 단어로 바꾸고 나머지 10%는 그대로 둔다." loading="lazy" />
 
 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">T&#95;i</annotation></semantics></math> 토큰은 크로스 엔트로피 함수로 원래 토큰을 예측함
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="100만 단계 사전 학습 후 MNLI 검증 정확도는 마스크 언어 모델이 약 84.5%, 왼쪽에서 오른쪽으로 읽는 모델이 약 82.2%다." loading="lazy" />
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="마스킹 전략별 검증 성능. 마스크·그대로·임의 단어 비율이 80·10·10일 때 MNLI 84.2점, 개체명 인식 파인튜닝 95.4점이다." loading="lazy" />
 
 ### Task #2: Next Sentence Prediction
 
@@ -371,7 +371,7 @@ BERT는 독립 인코딩 + 크로스 어텐션을 합쳐서 셀프 어텐션을 
 
 - Appendix A.5
 
-    <img src={figure7.src} alt="" loading="lazy" />
+    <img src={figure7.src} width={figure7.width} height={figure7.height} alt="문장 쌍 분류, 단일 문장 분류, 질의응답, 토큰별 태깅에 맞춘 BERT 출력층 비교" loading="lazy" />
 
     a, b: 문장 단위. a: 두 문장 관계 예측, b: 단일 문장 레이블 예측
 
@@ -407,7 +407,7 @@ GLUE 다운스트림 작업에 맞게 파인 튜닝하기 위해서 BERT의 입�
 
 BERTLARGE에서 작은 데이터셋으로 파인 튜닝하면 불안정하다는 사실을 발견 → 사전 학습 체크포인트 랜덤하게 시작: 파인 튜닝 데이터를 섞고, 분류 레이어 초기화를 다르게 둠
 
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="GLUE 평균 점수는 GPT 75.1점, BERT 기본 모델 79.6점, 대형 모델 82.1점이다." loading="lazy" />
 
 BERTBASE: 평균 정확도 4.5% 향상, BERTLARGE: 7.0% 향상
 
@@ -442,7 +442,7 @@ BERTLARGE가 아주 작은 데이터로 학습되어도 BERTBASE 이김
 
 에폭 3, 학습률 5e-5, 배치 크기 32
 
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="SQuAD 1.1 테스트에서 BERT 대형 앙상블과 TriviaQA를 함께 사용한 모델의 EM은 87.4점, F1은 93.2점이다." loading="lazy" />
 
 공개적으로 발표된 최신 연구 모델이 리더보드 상위 → 세부 구현이나 설명이 공개되지 않음. 공개된 데이터를 자유롭게 사용할 수 있음
 
@@ -454,7 +454,7 @@ TriviaQA 데이터셋 증강 없이 0.1~0.4로 미세한 점수. 그러나 우�
 
 ## 4.3 SQuAD v2.0
 
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="SQuAD 2.0에서 단일 BERT 대형 모델의 테스트 EM은 80.0점, F1은 83.1점이다." loading="lazy" />
 
 SQuAD 2.0은 1.1의 문제 정의 확장: 문서에 정답이 존재하지 않을 수 있음 → 현실성 높임
 
@@ -474,7 +474,7 @@ F1 스코어 5.1 향상
 
 ## 4.3 SWAG
 
-<img src={figure11.src} alt="" loading="lazy" />
+<img src={figure11.src} width={figure11.width} height={figure11.height} alt="SWAG 테스트 정확도는 GPT 78.0%, BERT 대형 모델 86.3%이다." loading="lazy" />
 
 SWAG: Situations With Adversarial Generations → 113k 문장 쌍 포함. 상황 기반 상식 추론
 
@@ -494,7 +494,7 @@ SWAG: Situations With Adversarial Generations → 113k 문장 쌍 포함. 상황
 
 하이퍼파라미터, 사전 학습, 파인 튜닝 전부 고정
 
-<img src={figure12.src} alt="" loading="lazy" />
+<img src={figure12.src} width={figure12.width} height={figure12.height} alt="SWAG에서 BERT 대형 모델의 검증 정확도는 86.6%, 테스트 정확도는 86.3%이다." loading="lazy" />
 
 ### **No NSP**
 
@@ -523,7 +523,7 @@ ELMo가 한 것처럼 양방향 은닉 벡터를 결합할 수도 있음. 그러
 
 레이어 수, 은닉 상태 크기, 어텐션 헤드를 다르게 하면서 실험함 → 이전에 명시한 하이퍼파라미터는 그대로
 
-<img src={figure13.src} alt="" loading="lazy" />
+<img src={figure13.src} width={figure13.width} height={figure13.height} alt="BERT 크기 비교. 3층에서 24층으로 늘리면 MNLI 검증 정확도가 77.9%에서 86.6%로 오른다." loading="lazy" />
 
 검증 데이터셋에서 평균 정확도를 기준으로 성능 평가. 파인 튜닝에서 5회 랜덤 재시작
 
@@ -552,7 +552,7 @@ contextual representation 연구에서는 은닉 벡터 차원을 200 → 600으
 1. 모든 테스크가 트랜스포머 인코더 구조에서 쉽게 표현되지 않음 → 테스크 특화된 추가 모델 구조가 필요함
 2. 좀 더 값 싼 모델이 한 번만 계산된 특징 벡터 위에서 학습함
 
-<img src={figure14.src} alt="" loading="lazy" />
+<img src={figure14.src} width={figure14.width} height={figure14.height} alt="CoNLL 2003 개체명 인식에서 BERT 대형·기본 모델의 파인튜닝 성능과 각 층의 특징 추출 성능 비교" loading="lazy" />
 
 파인 튜닝과 고정된 특징 기반 접근 방법 비교함 → CoNLL 2003 NER 작업에서
 

@@ -23,7 +23,7 @@ import figure8 from "./images/08.png";
 - **콘텍스트**: CPU가 처리하는 프로세스의 정보
 &rarr; **콘텍스트 스위칭**: 멀티 프로세스/스레드 환경에서 CPU가 처리 중인 프로세스/스레드의 정보를 바꾸는 것
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="인터럽트나 시스템 콜이 발생하면 운영체제가 실행 중인 프로세스의 상태를 PCB에 저장하고 다른 프로세스의 상태를 불러온다." loading="lazy" />
 
 - P1 PCB를 업데이트하고 P2 PCB에서 데이터를 레지스터에 로드하는 동안 CPU는 아무 일도 못한다. &rarr; 오버헤드 발생
 - 스레드는 힙, 데이터, 코드 영역을 공유하므로 멀티 스레드에서 콘텍스트 스위치은 오버헤드가 비교적 작다.
@@ -33,7 +33,7 @@ import figure8 from "./images/08.png";
 ## 경쟁 상태
 - 여러 프로세스/스레드가 공유 자원에 동시에 접근해 순서에 따라 값이 바뀌는 상태
 - Too much milk problem
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="두 사람이 각각 냉장고에 우유가 없는 것을 보고 따로 사 와서 우유가 두 개가 되는 경쟁 상태" loading="lazy" />
 	1. 엄마가 냉장고에 우유가 없는 걸 확인
     2. 엄마가 우유를 사러 슈퍼마켓에 감
     3. 엄마가 우유를 사고 집에 오는 길에 아빠가 냉장고에 우유가 없는 걸 확인
@@ -207,7 +207,7 @@ Final counter value with semaphore: 136282
 - 비선점: 다른 프로세스의 자원을 뺏을 수 없다.
 - 환형 대기: 자신의 자원과 앞/뒤 프로세스의 자원을 요구한다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="두 프로세스가 자원을 하나씩 점유하고 상대가 가진 자원을 기다리는 교착 상태" loading="lazy" />
 
 ```python
 import threading
@@ -257,7 +257,7 @@ Thread 2 has acquired lock2
 
 - 멀티 스레드 환경에서 하나의 변수, 함수, 객체에 여러 스레드가 동시에 접근해도 문제가 없음. 다음 조건이 있다.
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="두 스레드가 모두 0을 읽고 1을 쓰면 결과는 1이고 순차적으로 읽고 증가시키면 결과는 2다." loading="lazy" />
 
 - 상호배제: 공유 자원에 접근할 때 뮤텍스/세마포어 기법으로 접근
 - 원자 연산: '연산 했음/안했음' 두가지만 존재하는 연산인 원자 연산 혹은 원자적으로 정의된 연산을 이용
@@ -316,7 +316,7 @@ Thread-2's unique value: 0
 
 # 1.2.10 IPC (중요도 2)
 ## 1. 공유 메모리
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="프로세스 1과 2가 공유 메모리를 통해 데이터를 주고받는다." loading="lazy" />
 
 ```python
 from multiprocessing import Process, Value
@@ -341,7 +341,7 @@ Final value: 10037
 ```
 
 ## 2. 소켓
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="클라이언트와 서버가 소켓으로 양방향 통신을 한다." loading="lazy" />
 
 ```python
 # server.py
@@ -392,7 +392,7 @@ Received b'Hello, world'
 ## 3. 세마포어
 
 ## 4. 파이프
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="프로세스 두 개가 방향이 반대인 단방향 파이프 두 개를 사용해 통신한다." loading="lazy" />
 
 ```python
 from multiprocessing import Process, Pipe
@@ -414,7 +414,7 @@ if __name__ == '__main__':
 ```
 
 ## 5. 메시지 큐
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="프로세스 1이 메시지 3번을 큐에 넣고 프로세스 2는 먼저 들어온 메시지 0번을 꺼낸다." loading="lazy" />
 
 ```python
 from multiprocessing import Process, Queue

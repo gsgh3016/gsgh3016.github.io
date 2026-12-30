@@ -27,7 +27,7 @@ import figure3 from "./images/03.png";
 CS에서 말하는 의존성은 한 요소(혹은 객체)가 다른 요소 없이는 제대로 기능을 수행하지 못할 때, 두 요소 사이 관계를 말한다. 객체 지향 프로그래밍에서 `class A`가 `class B`의 메소드, 데이터를 사용해야 할 때, '`class A`는 `class B`에 의존한다.'라고 할 수 있다.
 
 <center>
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="프로그래머가 컴퓨터에 의존한다는 관계를 프로그래머에서 컴퓨터로 향하는 점선 화살표로 표시한다." loading="lazy" />
 </center>
 
 이런 종속 관계에는 유지보수, 확장성에 문제가 있다. `class B`의 변화가 `class A`에 영향을 미친다는 점이다. 이런 의존성 문제를 해결하기 위해 DI(Dependency Injection, 의존성 주입) 개념이 등장했다.
@@ -380,11 +380,11 @@ public class InversionOfControl {
 
 제어를 담당하는 컨테이너는 <span style="color: #86A789">빈의 생성, 생명주기, 전체 구성</span>을 총괄한다. 이는 IoC 원칙을 실현하는 핵심 요소다. 빈은 단순히 스프링에 의해 관리되는 객체를 말한다. 이들은 스프링의 설정 메타데이터에 따라 컨테이너에 의해 인스턴스화, 조립, 관리된다. IoC를 통해 우리는 더 높은 수준의 추상화에 집중하면 된다.
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="스프링 컨테이너가 관리하는 객체를 외부에서 다른 객체에 주입한다." loading="lazy" />
 
 스프링에서 제어의 역전은 *빈 팩토리나 어플리케이션 컨텍스트와 같은* 컨테이너를 통해 달성된다. 이 컨테이너들은 빈의 정의를 읽고, 객체를 생성하고, 의존성을 주입한다. <span style="color: #86A789">컨테이너-빈 구조</span>는 애플리케이션의 설정과 실행 사이의 관심사를 분리한다. IoC는 애플리케이션의 흐름을 단순하게, 유연하게 만든다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="AnnotationConfigApplicationContext에서 ApplicationContext를 거쳐 BeanFactory로 이어지는 타입 계층" loading="lazy" />
 
 <center>
   [BeanFactory,ApplicationContext,BeanDefinition](https://velog.io/@rg970604/spring%EA%B8%B0%EB%B3%B83.-%EC%8A%A4%ED%94%84%EB%A7%81-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%99%80-%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B9%88-BeanFactoryApplicationContextBeanDefinition)

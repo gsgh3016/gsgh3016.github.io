@@ -68,7 +68,7 @@ RNN의 문제점: 기억력 이슈로 example 간 배치 연산 제한됨 ⇒ �
 
 - effective resolution 설명
 
-    <img src={figure1.src} alt="" loading="lazy" />
+    <img src={figure1.src} width={figure1.width} height={figure1.height} alt="유효 해상도의 감소를 데이터 압축 과정의 정보 손실에 비유한 설명" loading="lazy" />
 
     출처: https://yonghip.tistory.com/entry/%EB%B6%80%EC%8A%A4%ED%8A%B8%EC%BA%A0%ED%94%84-Transformer-%EC%A0%95%EB%A6%AC
 
@@ -93,13 +93,13 @@ Self-attention은 독해, 요약, *텍스트 함의*, 문장 표현 학습에서
 - 텍스트 함의, 문장 표현 학습(Text entailment, Task-independent sentence representation)
     - 텍스트 함의: 전제 문장이 있는 경우, 결론 문장을 추론하는 작업
 
-        <img src={figure2.src} alt="" loading="lazy" />
+        <img src={figure2.src} width={figure2.width} height={figure2.height} alt="도움에 보상이 따른다는 문장을 두고 함의·모순·중립 관계인 가설을 비교한 예" loading="lazy" />
 
         출처: https://en.wikipedia.org/wiki/Textual_entailment
 
     - 문장 표현 학습: 문장을 고정된 크기의 벡터로 표현하는 방법(의미에 따른 임베딩)
 
-        <img src={figure3.src} alt="" loading="lazy" />
+        <img src={figure3.src} width={figure3.width} height={figure3.height} alt="문장 표현은 의미를 담아 기계의 언어 이해와 추론을 돕는다는 검색 결과" loading="lazy" />
 
 
 End-to-end 메모리 네트워크: recurrent attention에 기반함 → 그리고 단순한 QA와 language modeling에서 좋았음!
@@ -118,7 +118,7 @@ End-to-end 메모리 네트워크: recurrent attention에 기반함 → 그리�
 
     https://en.wikipedia.org/wiki/Transduction_(machine_learning)
 
-    <img src={figure4.src} alt="" loading="lazy" />
+    <img src={figure4.src} width={figure4.width} height={figure4.height} alt="학습 사례에서 특정 테스트 사례로 직접 추론하는 전환적 추론과 일반 규칙을 거치는 귀납적 추론의 비교" loading="lazy" />
 
     transduction는 특수한 케이스 → 특수한 케이스로 대응하는 reasoning이다.
 
@@ -131,7 +131,7 @@ End-to-end 메모리 네트워크: recurrent attention에 기반함 → 그리�
 
 # Model Architecture
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="왼쪽 인코더의 출력을 오른쪽 디코더가 참고해 다음 토큰의 확률을 계산하는 트랜스포머" loading="lazy" />
 
 ## 3.1 Encoder and Decoder Stacks
 
@@ -161,9 +161,9 @@ attention 함수는 query, key-value 쌍, output으로 표현됨. 전부 벡터�
 
 ### **3.2.1 Scaled Dot-Product Attention**
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="쿼리와 키의 행렬곱을 스케일링하고 필요시 마스킹한 뒤 소프트맥스를 거쳐 값 행렬과 곱하는 과정" loading="lazy" />
 
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="Q와 K 전치 행렬의 곱을 키 차원의 제곱근으로 나누고 소프트맥스를 적용한 뒤 V를 곱한다." loading="lazy" />
 
 query, key의 차원: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">d&#95;k</annotation></semantics></math>, value의 차원: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">d&#95;v</annotation></semantics></math>
 
@@ -186,7 +186,7 @@ Dot product attention과 Additive attention은 복잡도가 똑같으므로(<mat
 
 ### 3.2.2 Multi-Head Attention
 
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="여러 헤드가 각각 어텐션을 계산하고 결과를 이어 붙여 선형 변환한다." loading="lazy" />
 
 쿼리, 키, 값을 학습 가능한 선형 변환(여기서는 행렬 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mi>i</mi><mi>Q</mi></msubsup><mo separator="true">,</mo><msubsup><mi>W</mi><mi>i</mi><mi>K</mi></msubsup><mo separator="true">,</mo><msubsup><mi>W</mi><mi>i</mi><mi>V</mi></msubsup></mrow><annotation encoding="application/x-tex">W&#95;i&#94;&#123;Q&#125;, W&#95;i&#94;&#123;K&#125;, W&#95;i&#94;&#123;V&#125;</annotation></semantics></math>이 학습 대상)을 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>d</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mi>d</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">d&#95;k, d&#95;k, d&#95;v</annotation></semantics></math> 차원으로 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>번 투영한게 더 좋음.
 
@@ -245,11 +245,11 @@ FFN을 다르게 표현하는 방법: 커널 크기가 1인 2개 conv
 
 - 컨볼루션으로 설명하기
 
-    <img src={figure9.src} alt="" loading="lazy" />
+    <img src={figure9.src} width={figure9.width} height={figure9.height} alt="합성곱 출력 크기는 입력 크기에서 커널 크기를 빼고 패딩의 두 배를 더해 스트라이드로 나눈 값에 1을 더한 값이다." loading="lazy" />
 
     패딩은 언급 없으니 0, 스트라이드는 최소 단위인 1, 입력 크기를 n이라고 하면,
 
-    <img src={figure10.src} alt="" loading="lazy" />
+    <img src={figure10.src} width={figure10.width} height={figure10.height} alt="커널 크기 1, 패딩 0, 스트라이드 1이면 입력과 출력 크기가 모두 n이다." loading="lazy" />
 
 입출력 차원: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">d&#95;&#123;model&#125; = 512</annotation></semantics></math>, FFN 내부 차원 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">d&#95;&#123;ff&#125; = 2048</annotation></semantics></math>
 
@@ -259,9 +259,9 @@ FFN을 다르게 표현하는 방법: 커널 크기가 1인 2개 conv
 
     행 방향 차원 크기는 데이터 개수(데이터 하나가 토큰인지 문장인지 헷갈림)
 
-    <img src={figure11.src} alt="" loading="lazy" />
+    <img src={figure11.src} width={figure11.width} height={figure11.height} alt="피드포워드 층에서 데이터 개수는 유지하고 특성 차원을 512에서 2048로 늘렸다가 512로 줄인다." loading="lazy" />
 
-    <img src={figure12.src} alt="" loading="lazy" />
+    <img src={figure12.src} width={figure12.width} height={figure12.height} alt="512×2048 가중치 행렬로 차원을 확장하고 2048×512 행렬로 복원하는 두 번의 행렬곱" loading="lazy" />
 
 ## 3.4 Embeddings and Softmax
 
@@ -298,7 +298,7 @@ positional encoding이 <math xmlns="http://www.w3.org/1998/Math/MathML"><semanti
 
     positional encoding을 곱하지 않는 이유: 값의 범위가 크게 변화함 → 학습 불안정, 원래 의미나 위치 정보 왜곡 가능
 
-<img src={figure13.src} alt="" loading="lazy" />
+<img src={figure13.src} width={figure13.width} height={figure13.height} alt="위치 인코딩은 차원에 따라 주기를 달리해 짝수 차원에 사인, 홀수 차원에 코사인을 적용한다." loading="lazy" />
 
 pos는 위치, i는 차원 → 각 positional encoding의 차원은 sinusoid와 대응
 
@@ -339,7 +339,7 @@ k를 오프셋으로 두어서 위치를 선형 변환함 → sin, cos 합차 �
 
     다양한 레이어로 구성된 네트워크에서 경로 길이도 비교 → 셀프 어텐션, CNN, RNN 비교
 
-<img src={figure14.src} alt="" loading="lazy" />
+<img src={figure14.src} width={figure14.width} height={figure14.height} alt="자기 어텐션, 순환, 합성곱, 제한된 자기 어텐션의 층별 연산량·순차 연산 수·최대 경로 길이 비교" loading="lazy" />
 
 연산 복잡도 per 층: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d &#62; n</annotation></semantics></math> 이면 Recurrent보다 셀프 어텐션이 더 빠름
 
@@ -351,11 +351,11 @@ Convolution에서 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><m
 
 - 어텐션 시각화
 
-    <img src={figure15.src} alt="" loading="lazy" />
+    <img src={figure15.src} width={figure15.width} height={figure15.height} alt="인코더 5층에서 동사 making이 멀리 떨어진 difficult에 주목하는 장거리 의존성" loading="lazy" />
 
-    <img src={figure16.src} alt="" loading="lazy" />
+    <img src={figure16.src} width={figure16.width} height={figure16.height} alt="두 어텐션 헤드가 대명사 its와 앞서 언급한 law 사이의 관계에 주목하는 예" loading="lazy" />
 
-    <img src={figure17.src} alt="" loading="lazy" />
+    <img src={figure17.src} width={figure17.width} height={figure17.height} alt="같은 문장에서 서로 다른 어텐션 헤드가 서로 다른 단어 연결 패턴을 보인다." loading="lazy" />
 
 # 5. Training
 
@@ -412,7 +412,7 @@ Convolution에서 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><m
 
 ## 6.1 Machine Translation
 
-<img src={figure18.src} alt="" loading="lazy" />
+<img src={figure18.src} width={figure18.width} height={figure18.height} alt="대형 트랜스포머의 영어·독일어 번역 BLEU는 28.4점, 영어·프랑스어 번역은 41.8점이다." loading="lazy" />
 
 WMT 2014 영-독 번역에서 big 모델이 BLEU 28.4 달성
 
@@ -438,11 +438,11 @@ WMT 2014 영-프 번역에서 big 모델이 BLEU 41.0 달성
 
     시퀀스 확률을 기준으로 평가
 
-    <img src={figure19.src} alt="" loading="lazy" />
+    <img src={figure19.src} width={figure19.width} height={figure19.height} alt="출력 시퀀스의 조건부 로그 확률은 각 시점에서 이전 토큰과 입력을 조건으로 한 로그 확률의 합이다." loading="lazy" />
 
     출력 시퀀스가 너무 짧아지는 문제를 해결하기 위해서 패널티를 추가함
 
-    <img src={figure20.src} alt="" loading="lazy" />
+    <img src={figure20.src} width={figure20.width} height={figure20.height} alt="출력 시퀀스의 로그 확률을 5와 길이 T의 합의 알파 제곱으로 나눠 길이를 보정한 점수" loading="lazy" />
 
 dev set(newstest2013 데이터셋) 실험 후에 선택됨
 
@@ -452,7 +452,7 @@ dev set(newstest2013 데이터셋) 실험 후에 선택됨
 
 ## 6.2 Model Variation
 
-<img src={figure21.src} alt="" loading="lazy" />
+<img src={figure21.src} width={figure21.width} height={figure21.height} alt="트랜스포머의 헤드 수와 층수, 모델 차원, 드롭아웃을 바꿔 검증 세트의 퍼플렉서티와 BLEU를 비교한 표" loading="lazy" />
 
 각 구성 요소의 중요성 평가 → 기존 모델 변형. newstest2013 영-독 번역 성능 변화 측정
 
@@ -471,7 +471,7 @@ Table 3 (E): positional encoding을 학습 임베딩으로 교체해도 비슷
 
 ## 6.3 English Constituency Parsing
 
-<img src={figure22.src} alt="" loading="lazy" />
+<img src={figure22.src} width={figure22.width} height={figure22.height} alt="영어 구문 분석에서 4층 트랜스포머의 F1 점수는 지도학습 91.3점, 준지도학습 92.7점이다." loading="lazy" />
 
 트랜스포머 범용성 평가하기 위해 영어 구성 구문 분석 실험 수행
 

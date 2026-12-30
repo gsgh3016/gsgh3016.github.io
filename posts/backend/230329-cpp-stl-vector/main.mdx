@@ -98,7 +98,7 @@ vec1 = {10, 20, 30};	// vec1을 {10, 20, 30}로 초기화
 
 `.size()`와  `.capacity()`는 서로 연관될 수 밖에 없는데, 메모리 관리를 해야하는 경우라면 이를 꼼꼼히 알아두어야 한다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="인덱스 0부터 4까지 다섯 원소가 들어 있고 뒤에 세 칸이 더 확보된 벡터의 크기와 용량" loading="lazy" />
 
 ***
 ## 2-2 `.push_back()`
@@ -137,7 +137,7 @@ int main(){
 }
 ```
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="끝에 8을 추가하자 원소 수가 5에서 6으로, 용량은 5에서 10으로 늘었다." loading="lazy" />
 `num size`, `num capacity`의 변화를 주목해서 살펴보자.
 <br />
 
@@ -193,7 +193,7 @@ int main(){
 }
 ```
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="5와 4 사이에 1을 삽입해 원소 수가 6, 용량이 10이 된 결과" loading="lazy" />
 
 
 `num size`, `num capacity`의 변화를 주목해서 살펴보자.
@@ -244,7 +244,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="5와 4 사이에 1을 두 개 넣어 원소 수가 7, 용량이 10이 된 결과" loading="lazy" />
 
 `num size`, `num capacity`의 변화를 주목해서 살펴보자.
 <br />
@@ -289,7 +289,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="원소 4를 삭제한 뒤 3, 2, 5, 7이 남고 용량은 5로 유지된다." loading="lazy" />
 `num size`, `num capacity`의 변화를 주목해서 살펴보자.
 <br />
 <br />
@@ -341,7 +341,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="마지막 두 원소를 삭제한 뒤 3, 2, 5가 남고 용량은 5로 유지된다." loading="lazy" />
 `num size`, `num capacity`의 변화를 주목해서 살펴보자.
 <br />
 <br />

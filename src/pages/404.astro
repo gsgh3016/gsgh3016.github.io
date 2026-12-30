@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>404 · 페이지를 찾을 수 없습니다</title>
+  </head>
+  <body>
+    <main class="listing-shell recovery">
+      <h1><span>404</span>페이지를 찾을 수 없습니다</h1>
+      <nav class="hero-actions" aria-label="돌아가기">
+        <a class="hero-action" href="/">홈</a>
+        <a class="hero-action" href="/posts/">전체 글 보기</a>
+      </nav>
+      <section lang="en">
+        <h2>Page not found</h2>
+        <nav class="hero-actions" aria-label="Return to the blog">
+          <a class="hero-action" href="/en/">Home</a>
+          <a class="hero-action" href="/en/posts/">All posts</a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .recovery :is(h1, h2) {
+    font-size: clamp(1.35rem, 4vw, 2.25rem);
+    line-height: 1.25;
+    font-weight: 800;
+    word-break: keep-all;
+  }
+
+  .recovery span {
+    display: block;
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .recovery section {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+  }
+</style>

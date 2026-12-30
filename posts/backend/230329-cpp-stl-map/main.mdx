@@ -71,7 +71,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="map은 키를 1, AAA, BBBB, CC 순서로 정렬하고 unordered_map은 CC, AAA, BBBB 순으로 출력한 예" loading="lazy" />
 
 위 예시 코드를 보면 `map`은 key 값이 사전 순으로 정리됐음을 알 수 있다.
 
@@ -140,7 +140,7 @@ int main(){
     return 0;
 }
 ```
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="키 DDD와 값 4가 기존 세 항목 뒤에 추가됐다." loading="lazy" />
 `mapping["DDD"] = 4;` 라인에서 `[]`연산자 속에 key 값을, `=` 연산자 오른쪽에 value 값을 넣으면 된다.
 
 이런 연산은 `.insert()` method로도 할 수 있다.
@@ -156,14 +156,14 @@ mapping.insert({"DDD", 4});
 ## 2-2 `map.insert({key, value})`, `map[key]=value` 차이점
 다음은 `mapping.insert({"AAA", 5});`로 실행한 결과이다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="같은 키를 insert로 추가해도 기존 AAA의 값 1은 변하지 않는다." loading="lazy" />
 `"AAA"`에 해당하는 value 값이 바뀌지 않았다.
 
 <br />
 <br />
 
 반면, `mapping["AAA"] = 5;`로 실행하면 다음과 같은 결과를 얻는다.
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="대괄호 연산자로 대입하면 AAA의 값이 1에서 5로 바뀐다." loading="lazy" />
 `"AAA"`에 해당하는 value 값이 달라졌다.
 
 이런 현상은 `std::map`은 key-value 쌍을 하나만 허용하기 때문이다.
@@ -175,7 +175,7 @@ mapping.insert({"DDD", 4});
 value에 접근하는 말 그대로 "key"인 셈이다.
 따라서 `mapping["AAA"]++;`와 같은 동작도 가능하다.
 이렇게 말이다.
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="AAA에 저장된 정수 값을 1에서 2로 증가시킨 결과" loading="lazy" />
 
 `"AAA"`의 value가 `1`에서 `2`로 `++` 됐다.
 
@@ -207,7 +207,7 @@ ID-PW 쌍이다.
 ```
 id_password.erase("BBBB");
 ```
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="키 BBBB를 삭제한 뒤 AAA와 CC 두 항목만 남았다." loading="lazy" />
 
 <br />
 <br />
@@ -236,7 +236,7 @@ id_password.erase("BBBB");
         }
     }
 ```
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="삭제 전에는 AAA, BBBB, CC가 있었지만 삭제 후에는 AAA만 남았다." loading="lazy" />
 
 <br />
 
@@ -249,7 +249,7 @@ id_password.erase("BBBB");
         }
     }
 ```
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="BBBB만 삭제하고 AAA와 CC는 유지한 결과" loading="lazy" />
 `{"BBBB", 1}`를 만나 `.erase`가 되면 `it++`되고 나서 바로 `it`이 `mapping.end()`가 되기 때문이다.
 그래서 `{"CC", 3}`는 건너뛴다.
 
@@ -306,10 +306,10 @@ int main(){
     return 0;
 }
 ```
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="find로 CC를 검색해 값 3을 찾은 결과" loading="lazy" />
 
 이번에는 `auto it = mapping.find("DDDDD");`로 바꿔준다면 다음과 같이 나온다.
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="존재하지 않는 키 DDDDD를 검색해 Not Found가 출력됐다." loading="lazy" />
 
 <br />
 <br />

@@ -68,7 +68,7 @@ int main() {
     return 0;
 }
 ```
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="(0, 0)부터 (9, 9)까지 좌표 열 쌍과 Point 객체 수 10이 출력된다." loading="lazy" />
 
 위 코드를 간단히 리뷰하자면, `point` 객체가 선언될 때마다 생성자(constructor)로 `pointCount`가 1씩 증가한다. 컴파일 타임에 `pointCount` 변수가 할당됐으므로, `pointCount` 는 클래스 생성/_소멸_에 상관 없이 동작한다.
 <br />
@@ -124,7 +124,7 @@ class Singleton {		// C++는 static 클래스를 선언할 수 없다. 객체만
         ...
 };
 ```
-싱글톤 클래스를 제대로 이해하기 위해서는 생성자/소멸자를 정확히 알아야 한다. 싱글톤 클래스 객체가 선언되면, 일반 기본 생성자가 호출되어 객체를 생성한다. 문법으로 보기에는 마치 **재귀(recursion)**와 같이 객체와 멤버 객체로 코드가 구성된다.
+싱글톤 클래스를 제대로 이해하기 위해서는 생성자/소멸자를 정확히 알아야 한다. 싱글톤 클래스 객체가 선언되면, 일반 기본 생성자가 호출되어 객체를 생성한다. 문법으로 보기에는 마치 <strong>재귀(recursion)</strong>와 같이 객체와 멤버 객체로 코드가 구성된다.
 
 <div style="font-size: 16pt; font-weight: bold"> 나 ❓ </div>
 
@@ -178,7 +178,7 @@ If the singleton instance is destructed explicitly by calling its destructor, th
 
 # 3. 빌더(builder)
 클래스에 초기화할 내용이 너무 많을 경우에는 어떨까? 혹은 같은 내용으로 다른 객체를 만든다면? 빌더는 인스턴스 생성을 위한 일종의 **조립 설명서** 객체이다.
-<img src={figure2.src} alt="builder" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="builder" loading="lazy" />
 위 사진으로 예시를 들면 method1은 instance의 component1을 초기화하고 method2는 component2를 method3은 component3을 초기화한다. 이를 코드로 나타내면 다음과 같다.
 
 빌더 패턴에서 조립품은 여러가지이지만, 조립 설명서는 유일하기 때문에 싱글톤/모노스테이트로 빌더를 디자인하기도 한다.

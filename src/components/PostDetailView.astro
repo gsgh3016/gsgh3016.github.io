@@ -2,7 +2,8 @@
 import { render } from "astro:content";
 
 import BlogLayout from "../layouts/BlogLayout.astro";
-import { defaultLocale, getHomeCopy, type Locale } from "../i18n";
+import PostTags from "./PostTags.astro";
+import { defaultLocale, getHomeCopy, locales, type Locale } from "../i18n";
 import {
   getLocalizedPostEntry,
   getLocalizedPostMeta,
@@ -25,7 +26,21 @@ const copy = getHomeCopy(locale);
 const postsCopy = copy.posts;
 const localizedEntry = getLocalizedPostEntry(post, locale);
 const postMeta = getLocalizedPostMeta(post, locale);
+const availableLocales = locales.filter((language) => {
+  const entry = post.localizedEntries[language];
+  return entry && !entry.data.draft;
+});
 const { Content, headings } = await render(localizedEntry);
+const inContents = (heading: ArticleHeading) => heading.depth <= 5;
+const toc = headings.filter(inContents);
+const otherLocale = availableLocales.find((language) => language !== locale);
+const translated = otherLocale
+  ? (await render(getLocalizedPostEntry(post, otherLocale))).headings.filter(inContents)
+  : [];
+// Only pair sections by position when the two outlines agree.
+const matchingOutline = toc.length === translated.length &&
+  toc.every((heading: ArticleHeading, i: number) => heading.depth === translated[i].depth);
+const { heroImage, heroAlt } = localizedEntry.data;
 ---
 
 <BlogLayout
@@ -33,6 +48,7 @@ const { Content, headings } = await render(localizedEntry);
   description={postMeta.summary}
   bodyClass="post-detail-page"
   locale={locale}
+  availableLocales={availableLocales}
 >
   <main id="main" class="article-shell">
     <article class="article-frame">
@@ -43,21 +59,26 @@ const { Content, headings } = await render(localizedEntry);
             {postMeta.formattedDate}
           </time>
         </div>
+        <PostTags locale={locale} tags={postMeta.tags} label={postsCopy.tagsLabel} />
+        {heroImage && (
+          <img class="article-cover" src={heroImage.src} width={heroImage.width}
+            height={heroImage.height} alt={heroAlt} />
+        )}
       </header>
 
       <div class="article-layout">
         {
-          headings.length > 0 && (
+          toc.length > 0 && (
             <aside class="article-toc" aria-labelledby="toc-title">
               <h2 id="toc-title">{postsCopy.tocTitle}</h2>
               <ol>
-                {headings
-                  .filter((heading: ArticleHeading) => heading.depth <= 3)
-                  .map((heading: ArticleHeading) => (
-                    <li class={`depth-${heading.depth}`}>
-                      <a href={`#${heading.slug}`}>{heading.text}</a>
-                    </li>
-                  ))}
+                {toc.map((heading: ArticleHeading, i: number) => (
+                  <li class={`depth-${heading.depth}`}>
+                    <a href={`#${heading.slug}`} data-translation={matchingOutline ? translated[i].slug : undefined}>
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
               </ol>
             </aside>
           )
@@ -70,3 +91,17 @@ const { Content, headings } = await render(localizedEntry);
     </article>
   </main>
 </BlogLayout>
+
+<script>
+  const languageLink = document.querySelector<HTMLAnchorElement>("[data-locale-toggle]");
+  if (languageLink) {
+    const sections = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-translation]"));
+    const updateSection = () => {
+      const section = sections.find((link) => link.hash === location.hash);
+      languageLink.hash = section?.dataset.translation ?? "";
+    };
+    updateSection();
+    window.addEventListener("hashchange", updateSection);
+    window.addEventListener("pageshow", updateSection);
+  }
+</script>

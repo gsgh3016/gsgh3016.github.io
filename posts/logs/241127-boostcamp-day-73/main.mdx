@@ -33,11 +33,11 @@ KoBEST 데이터 활용 증가 결과에 llm-as-judge를 소프트하게 도입�
 
 처음에는 질문/선택지/정답 오류 3가지를 판단하는 실험을 진행했다. 평가한 데이터 중에서 절반이 문제에 오류가 있는 데이터로 걸러졌다. 실제로 데이터를 확인해보니, False Negative 데이터가 많았다. 하지만 False Positive 데이터는 없었다. 이는 무작위 선정된 20개 데이터에 한한 통계치여서 얼마나 신뢰도가 있을지 의문이다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="질문·선택지·정답 오류를 함께 판단한 20건 중 True 11건(55%), False 9건(45%)" loading="lazy" />
 
 정답 오류 여부만 판단하는 실험을 진행했다. False Negative 데이터를 정상으로 걸러내기 위해서 프롬프트를 수정했다. 직접 확인해보니, 실제 False Positive 데이터가 발생했다. 좀 더 많은 문제가 정상으로 판명됐지만, 그 중에 오류가 발생하는 비율이 늘어난다는 결론에 도달했다.
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="정답 오류만 판단한 20건 중 True 13건(65%), False 7건(35%), 누락 0건" loading="lazy" />
 
 최종 데이터 증강은 질문/선택지/정답 오류 3가지를 기준으로 판단하여 걸러냈다. 파인 튜닝 시, 오류가 있는 데이터를 넣으면 성능에 악영향을 미칠 것이라는 판단이었다. 또한 외부 지식이 필요한 638개를 추가하니 약 1000개 데이터를 증강할 수 있었다.
 

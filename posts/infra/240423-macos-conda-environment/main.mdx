@@ -16,7 +16,7 @@ import figure1 from "./images/01.png";
 vscode + 콘다 사용하면서 `Solving environment: failed with initial frozen solve. Retrying with flexible solve.` 만큼 자주 마주치는 에러가 있다.
 환경 설정할 때 터미널에서 which pip, which python로 확인했을 때 터미널이 가리키는 인터프리터와 conda가 가리키는 인터프리터가 다른 경우이다.
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="which 명령으로 확인한 pip는 Poetry 가상 환경을, python은 Homebrew의 python3 별칭을 가리킨다." loading="lazy" />
 
 # Step 1. 가상 환경 해제
 pyenv와 venv로 생성했던 인터프리터와 alias된 인터프리터로 환경이 꼬였다.

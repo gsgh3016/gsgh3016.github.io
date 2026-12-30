@@ -11,6 +11,7 @@ export const home = {
   categoryNavLabel: "글 카테고리",
   directActionsLabel: "헤더 작업",
   languageToggleLabel: "언어 변경",
+  languageUnavailableLabel: "영어 번역 없음",
   brandMark: "G",
   categories: [
     { label: "전체", href: "/posts/" },
@@ -29,26 +30,17 @@ export const home = {
   },
   menu: {
     buttonLabel: "메뉴",
-    href: "/posts/",
   },
   hero: {
     kicker: "Public notes for building, debugging, and shipping.",
     title: ["강감찬 기술 블로그"],
     lede:
       "프론트엔드, 백엔드, 인프라, AI 활용 기록을 실제 판단과 검증 중심으로 남깁니다.",
-    documentLabel: "PR 문서 다운로드",
+    actionsLabel: "글 탐색",
   },
-  documents: [
-    {
-      label: "이력서",
-      href: "/downloads/resume.md",
-      download: "gsgh3016-resume.md",
-    },
-    {
-      label: "포트폴리오",
-      href: "/downloads/portfolio.md",
-      download: "gsgh3016-portfolio.md",
-    },
+  actions: [
+    { label: "전체 글 보기", href: "/posts/" },
+    { label: "작업 로그", href: "/posts/logs/" },
   ],
   posts: {
     indexTitle: "글 목록",
@@ -65,11 +57,11 @@ export const home = {
     },
     emptyAll: {
       title: "아직 공개된 글이 없습니다.",
-      description: "draft가 아닌 MDX 글을 추가하면 이 목록에 자동으로 표시됩니다.",
+      description: "새 글이 공개되면 이곳에서 읽을 수 있습니다.",
     },
     emptyMenu: {
       title: "이 메뉴에는 아직 공개된 글이 없습니다.",
-      codeSuffix: " 형식으로 글 폴더를 추가하면 자동으로 나타납니다.",
+      allPosts: "전체 글 보기",
     },
     menuPageTitleSuffix: " 글",
     menuDescriptionPrefix: "강감찬 기술 블로그의 ",

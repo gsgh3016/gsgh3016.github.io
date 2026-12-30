@@ -16,7 +16,7 @@ import figure3 from "./images/03.png";
 - 머신러닝은 딥러닝의 상위 개념, 머신러닝은 데이터와 정답(레이블)을 통해 규칙을 찾는 모델인 반면, 딥러닝은 인공신경망 층이 쌓인 머신러닝 모델
 2. 지도학습과 비지도학습의 차이점은 무엇인가요?
 - 둘 다 데이터셋을 활용하여 학습함. 지도학습은 정답 라벨이 있는 반면, 비지도학습은 정답 라벨이 없음
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="지도학습의 분류·회귀와 비지도학습의 군집화·밀도 추정에 사용되는 알고리즘 비교" loading="lazy" />
 3. 과적합(Overfitting)이란 무엇이며, 어떻게 방지할 수 있나요?
 - 정의: 모델이 훈련 데이터에 너무 잘 맞춰져 있어(loss function의 값이 낮아) 테스트 데이터 혹은 새로운 데이터에 일반화 성능이 떨어지는 현상
 - Cross Validation, Drop-out, Early Stopping, Ensemble이 과적합을 방지하는 방법이다.
@@ -24,7 +24,7 @@ import figure3 from "./images/03.png";
 - 정의: validation set을 활용하여 모델을 학습하고 검증하는 방법
 - 고정된 test set으로 모델 검증을 반복하면 test set에 과적합된다. 따라서 train set을 train + validation으로 분할하고 validation set을 바꿔가며 검증하는 방법이다.
 5. 정밀도(Precision)와 재현율(Recall)의 차이점은 무엇인가요?
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="실제값을 열, 예측값을 행에 놓은 혼동행렬. 대각선은 참양성·참음성이고 나머지는 거짓양성·거짓음성이다." loading="lazy" />
 - Precision: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">&#92;frac&#123;TP&#125;&#123;TP + FP&#125;</annotation></semantics></math> &rarr; 분류를 참으로 했는데 실제 참인 비율
 - Recall: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">&#92;frac&#123;TP&#125;&#123;TP + FN&#125;</annotation></semantics></math> &rarr; 실제 참 중, 모델이 참으로 예측한 비율
 6. 랜덤 포레스트(Random Forest)와 그래디언트 부스팅(Gradient Boosting)의 차이점은 무엇인가요?
@@ -99,7 +99,7 @@ import figure3 from "./images/03.png";
 31. 머신러닝 프로젝트에서 데이터 리킹(Data Leaking)이란 무엇이며, 어떻게 방지할 수 있나요?
 - training 데이터 외의 정보가 모델에 사용될 때 발생, cross validation 내부에서 데이터 준비 수행
 32. 머신러닝에서 사용되는 다양한 최적화 알고리즘에는 어떤 것들이 있나요?
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="경사하강법에서 모멘텀과 적응형 학습률이 발전해 Adam과 Nadam으로 이어지는 과정" loading="lazy" />
 33. 텍스트 데이터를 처리하기 위한 전처리 단계에는 어떤 것들이 있나요?
 - 형태소 분리 &rarr; 불용어 처리 &rarr; 동의어 mapping &rarr; dictionary 생성 &rarr; 인코딩
 34. 자연어 처리(NLP)에서 언어 모델(Language Model)의 역할은 무엇인가요?

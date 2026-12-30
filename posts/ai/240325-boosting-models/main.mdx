@@ -63,50 +63,50 @@ for j = 1 to m: # m: classifier의 개수
 h(x) = sign(sum(a_j * h_j(x)))
 ```
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="원 5개와 사각형 5개로 구성된 훈련 데이터에서 각 관측치의 초기 가중치는 0.1이다." loading="lazy" />
 
 초기 가중치는 0.1이 된다 (1/10)
 
-<img src={figure2.src} alt="" loading="lazy" />
+<img src={figure2.src} width={figure2.width} height={figure2.height} alt="첫 분류기의 수직 경계 오른쪽에 놓인 원 세 개가 오분류됐다." loading="lazy" />
 
 3개를 오분류 했으므로 Loss function 값이 다음과 같이 된다.
 
-<img src={figure3.src} alt="" loading="lazy" />
+<img src={figure3.src} width={figure3.width} height={figure3.height} alt="오분류한 3개의 가중치 합 0.3을 전체 10개의 가중치 합 1로 나눈 손실값은 0.3이다." loading="lazy" />
 
-<img src={figure4.src} alt="" loading="lazy" />
+<img src={figure4.src} width={figure4.width} height={figure4.height} alt="첫 분류기의 가중치는 약 0.37이다. 정분류한 관측치의 가중치는 0.1을 유지하고 오분류한 관측치는 0.14로 커진다." loading="lazy" />
 
 이때 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">&#92;alpha</annotation></semantics></math>값은 최종 모델을 결정할 때 모델 h_i의 가중치가 된다.
 따라서 다음과 같이 업데이트 된다.
 
-<img src={figure5.src} alt="" loading="lazy" />
+<img src={figure5.src} width={figure5.width} height={figure5.height} alt="위쪽 원 세 개의 가중치는 0.14로 늘고 나머지 일곱 관측치의 가중치는 0.1로 유지된다." loading="lazy" />
 
 이러한 동작을 m번 반복한다.
 
-<img src={figure6.src} alt="" loading="lazy" />
+<img src={figure6.src} width={figure6.width} height={figure6.height} alt="순차적으로 가중치를 갱신해 약한 분류기를 학습하고 각 예측의 가중합 부호로 최종 분류한다." loading="lazy" />
 
 ## Gradient Boosting Machine(GBM)
 - Gradient Boosting = Boosting with Gradient decent
 - 첫 번째 단계의 모델 tree 1을 통해 Y를 예측하고, Residual(y - y_hat)을 다시 두 번째 단계 모델 tree 2를 통해 예측하면서 점차 residual을 작아지게 하는 방식
 
-<img src={figure7.src} alt="" loading="lazy" />
+<img src={figure7.src} width={figure7.width} height={figure7.height} alt="실제 곡선과 세 결정 트리의 예측 비교. 다음 트리는 앞선 트리가 남긴 오차를 학습한다." loading="lazy" />
 
 점과 선의 차이가 residual이다.
 
 **Gradient**: 현재 Euclidean Distance가 Loss function이므로 residual = negative gradient
 
-<img src={figure8.src} alt="" loading="lazy" />
+<img src={figure8.src} width={figure8.width} height={figure8.height} alt="각 단계에서 앞선 트리들의 예측을 뺀 잔차를 학습하고 모든 트리의 출력을 합산한다." loading="lazy" />
 
-<img src={figure9.src} alt="" loading="lazy" />
+<img src={figure9.src} width={figure9.width} height={figure9.height} alt="첫 반복에서 두 구간으로 나뉜 계단형 예측과 구간별로 크게 남은 잔차" loading="lazy" />
 
 실제 데이터는 파란 점, 현재 모델은 빨간 선, residual 값은 초록 선이다.
 
-<img src={figure10.src} alt="" loading="lazy" />
+<img src={figure10.src} width={figure10.width} height={figure10.height} alt="두 번째 반복에서 새 구간이 생긴 예측선과 조정된 잔차 분포" loading="lazy" />
 
-<img src={figure11.src} alt="" loading="lazy" />
+<img src={figure11.src} width={figure11.width} height={figure11.height} alt="20회 반복 후 예측선이 관측값의 계단형 패턴을 따르고 잔차는 0 부근에 모인다." loading="lazy" />
 
 ## Extreme Gradient Boosting (XGBoost)
 
-<img src={figure12.src} alt="" loading="lazy" />
+<img src={figure12.src} width={figure12.width} height={figure12.height} alt="XGBoost의 특징인 규제, 결측값 처리, 교차 검증, 병렬 트리 생성, 가지치기와 캐시 활용" loading="lazy" />
 
 - 앙상블 학습을 진행하는 과정에서 이전 iteration에서 잘 학습하지 못한 부분에 가중치를 두고 학습하는 방식
 - 손실 함수가 최대한 감소하도록 하는 split point를 찾는 것이 XGBoost의 목표
@@ -121,7 +121,7 @@ h(x) = sign(sum(a_j * h_j(x)))
 1. 데이터 정렬 뒤 분할(분할될 데이터셋을 bucket이라 함)
 2. bucket 별로 split point를 찾음
 
-<img src={figure13.src} alt="" loading="lazy" />
+<img src={figure13.src} width={figure13.width} height={figure13.height} alt="0과 1이 나뉘는 최적 분할점이 두 버킷 경계 사이에 위치한 예" loading="lazy" />
 
 빨간 선이 bucket 분할이다. exact greedy algorithm은 모든 value-label 쌍을 전부 사용하여 gradient를 계산한다.
 위 그림에서 bucket 별로 병렬 처리를 한다면, exact greedy는 39회 연산, approximation은 3회 연산으로 처리 가능하다.
@@ -129,14 +129,14 @@ h(x) = sign(sum(a_j * h_j(x)))
 **Global Variant**
 한 번에 모든 Split point 후보군을 제시
 
-<img src={figure14.src} alt="" loading="lazy" />
+<img src={figure14.src} width={figure14.width} height={figure14.height} alt="전역 방식은 부모 노드에서 정한 버킷 경계를 양쪽 자식 노드에도 그대로 적용한다." loading="lazy" />
 
 **Local Variant**
 매 iteration마다 Split point 후보군을 제시
 
-<img src={figure15.src} alt="" loading="lazy" />
+<img src={figure15.src} width={figure15.width} height={figure15.height} alt="지역 방식은 왼쪽과 오른쪽 자식 노드에서 각각 10개 버킷을 다시 만든다." loading="lazy" />
 
-<img src={figure16.src} alt="" loading="lazy" />
+<img src={figure16.src} width={figure16.width} height={figure16.height} alt="반복 횟수에 따른 테스트 AUC. 전역 방식에서 엡실론이 0.05일 때 0.3일 때보다 정확한 탐욕 방식에 가깝다." loading="lazy" />
 
 global eps &lt;&lt; local eps 이어야 된다.
 
@@ -145,7 +145,7 @@ global eps &lt;&lt; local eps 이어야 된다.
 - 결측치가 들어간 데이터셋에도 학습이 가능함
 - default direction을 직접 찾아서 결측치일 경우 default direction으로 보낸다.
 
-<img src={figure17.src} alt="" loading="lazy" />
+<img src={figure17.src} width={figure17.width} height={figure17.height} alt="결측값을 오른쪽과 왼쪽에 각각 배치한 뒤 최적 분할의 기본 방향으로 왼쪽을 고른 예" loading="lazy" />
 
 ### Efficient Computing
 
@@ -172,16 +172,16 @@ feature space가 sparse할 경우 거의 exclusive이다.(one-hot encoding) &rar
 gradient가 크면 중요도도 커진다 &rarr; 크면 keep, 작으면 randomly drop
 
 ### Gradient-based One Side Sampling
-<img src={figure18.src} alt="" loading="lazy" />
+<img src={figure18.src} width={figure18.width} height={figure18.height} alt="GOSS는 기울기가 큰 표본을 모두 남기고 작은 표본은 일부만 무작위 추출해 가중치를 키운다." loading="lazy" />
 
 a와 b를 어떻게 설정하는지에 따라 성능이 다름
 
 ### Exclusive Feature Bundling
-<img src={figure19.src} alt="" loading="lazy" />
+<img src={figure19.src} width={figure19.width} height={figure19.height} alt="EFB에서 충돌이 적은 특성들을 묶고 배타적 특성의 구간 번호를 합치는 두 알고리즘" loading="lazy" />
 
 특징을 뽑아서 하나의 변수로 표현
 
-<img src={figure20.src} alt="" loading="lazy" />
+<img src={figure20.src} width={figure20.width} height={figure20.height} alt="특성을 정점, 특성 간 충돌을 간선으로 나타내고 인접한 정점끼리 다른 색을 칠해 특성을 묶는 예" loading="lazy" />
 
 vertex를 feature, edge를 feature 간 conflict라고 보면 서로 이웃하지 않은 모든 feature를 하나의 bundle로 묶는다.(cut-off가 conflict의 threshold 값)
 
@@ -189,11 +189,11 @@ vertex를 feature, edge를 feature 간 conflict라고 보면 서로 이웃하지
 
 - 카테고리형 데이터 자동 처리
 - 순서 기반 부스팅(order-based boosting) &rarr; 과적합(overfitting)을 줄이고 예측 성능 개선
-- Target Statistic(TS): <img src={figure21.src} alt="" loading="lazy" />
+- Target Statistic(TS): <img src={figure21.src} width={figure21.width} height={figure21.height} alt="범주형 특성의 값을 해당 범주에서의 목표 변수 조건부 기댓값으로 근사하는 식" loading="lazy" />
 
 
 ### Greedy TS
-<img src={figure22.src} alt="" loading="lazy" />
+<img src={figure22.src} width={figure22.width} height={figure22.height} alt="같은 범주의 목표값 합에 사전값과 가중치의 곱을 더하고, 표본 수와 가중치의 합으로 나눈 Greedy TS" loading="lazy" />
 
 a, p: 데이터의 노이즈를 줄이기 위한 파라미터
 - <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover accent="true"><mi>x</mi><mo>&#94;</mo></mover><mi>k</mi><mi>i</mi></msubsup></mrow><annotation encoding="application/x-tex">&#92;hat&#123;x&#125;&#94;i&#95;k</annotation></semantics></math>가 Target value인 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">y&#95;k</annotation></semantics></math>로부터 산출됨 &rarr; target leakage

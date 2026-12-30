@@ -10,7 +10,7 @@ draft: false
 
 import figure1 from "./images/01.png";
 
-<img src={figure1.src} alt="" loading="lazy" />
+<img src={figure1.src} width={figure1.width} height={figure1.height} alt="MCP 호스트의 클라이언트가 서버를 거쳐 원격 서비스와 로컬 파일 시스템에 연결되는 구조" loading="lazy" />
 
 MCP는 Model Context Protocol의 약자로, LLM 혹은 LLM 어플리케이션이 외부 도구 혹은 데이터를 접근하기 용이하도록 구상된 통신 규약(Protocol) 이다.
 MCP는 크게 3가지로 구성되어 있다. 일반적인 네트워크 프로토콜과 비교하면서 보자.
