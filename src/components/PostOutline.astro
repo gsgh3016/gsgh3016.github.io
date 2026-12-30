@@ -1,0 +1,36 @@
+---
+import type { MarkdownHeading } from "astro";
+
+type Section = MarkdownHeading & { translation?: string };
+
+interface Props {
+  sections: Section[];
+  baseDepth: number;
+}
+
+const { sections, baseDepth } = Astro.props;
+const groups: { heading: Section; children: Section[] }[] = [];
+for (const section of sections) {
+  const parent = groups.at(-1);
+  if (parent && section.depth > parent.heading.depth) {
+    parent.children.push(section);
+  } else {
+    groups.push({ heading: section, children: [] });
+  }
+}
+---
+
+<ol>
+  {groups.map(({ heading, children }) => (
+    <li>
+      <a
+        href={`#${heading.slug}`}
+        data-translation={heading.translation}
+        style={`--indent: ${heading.depth - baseDepth}`}
+      >
+        {heading.text}
+      </a>
+      {children.length > 0 && <Astro.self sections={children} baseDepth={baseDepth} />}
+    </li>
+  ))}
+</ol>

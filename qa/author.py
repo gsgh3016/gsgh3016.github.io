@@ -97,8 +97,14 @@ CASES = {
     "linkReference": {file("a"): md(body="[문서][id]\n\n[id]: ./files/demo.txt")},
     "code": {file("a"): md(body="## ABC\n\n[목차](#abc)\n\n![그림](./images/01.png)\n\n"
                             + chr(96)*3 + "mdx\n" + "\n".join(RAW) + "\n" + chr(96)*3)},
+    "outline": {
+        file("a"): md(body="# A\n\n## B\n\n### C\n\n#### D\n\n##### E\n\n###### E\n\n## B\n\n#### F"),
+        file("b"): md(body="### A\n\n#### B\n\n##### C\n\n###### D\n\n### E"),
+        file("c"): md(body="#### A\n\n#### B"),
+        file("d"): md(body="##### A\n\n### B\n\n#### C"),
+    },
 }
-SUCCESS = {"noPosts", "draftOnly", "valid", "leap", "code"}
+SUCCESS = {"noPosts", "draftOnly", "valid", "leap", "code", "outline"}
 MESSAGES = {
     "flat": "게시물 파일", "duplicate": "게시물 파일", "spaceBody": "게시물 본문",
     "wrongDate": "날짜 prefix", "wrongMenu": "frontmatter menu",
@@ -146,6 +152,15 @@ def verify_output(name, dist):
         html = page("posts/ai/260101-a")
         assert 'href="#abc"' in html and '<img ' in html and '<pre' in html
         verify_asset(re.search(r'<img [^>]*src="([^"]+)"', html)[1])
+    elif name == "outline":
+        html = page("posts/ai/260101-a")
+        toc = html.split('class="article-toc"', 1)[-1].split("</nav>", 1)[0]
+        assert re.findall(r'href="#([^"]+)"', toc) == ["a", "b", "c", "d", "e", "e-1", "b-1", "f"]
+        assert re.findall(r'<h([1-6]) id=', html) == list("23456635"), "본문 제목 단계 오류"
+        for slug, levels in [("a", "01234513"), ("b", "01230"), ("c", "00"), ("d", "201")]:
+            markup = page(f"posts/ai/260101-{slug}")
+            assert f'--depth-span: {max(levels)}' in markup, f"{slug} 최대 깊이 오류"
+            assert re.findall(r'--indent:\s*(\d+)', markup) == list(levels), f"{slug} 상대 깊이 오류"
     elif name == "leap":
         assert 'datetime="2024-02-29T14:59:59.000Z"' in page("posts")
 

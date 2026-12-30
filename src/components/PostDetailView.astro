@@ -1,7 +1,9 @@
 ---
+import type { MarkdownHeading } from "astro";
 import { render } from "astro:content";
 
 import BlogLayout from "../layouts/BlogLayout.astro";
+import PostOutline from "./PostOutline.astro";
 import PostTags from "./PostTags.astro";
 import { defaultLocale, getHomeCopy, locales, type Locale } from "../i18n";
 import {
@@ -9,12 +11,6 @@ import {
   getLocalizedPostMeta,
   type PublishedPost,
 } from "../lib/posts";
-
-interface ArticleHeading {
-  depth: number;
-  slug: string;
-  text: string;
-}
 
 interface Props {
   locale?: Locale;
@@ -30,16 +26,23 @@ const availableLocales = locales.filter((language) => {
   const entry = post.localizedEntries[language];
   return entry && !entry.data.draft;
 });
-const { Content, headings } = await render(localizedEntry);
-const inContents = (heading: ArticleHeading) => heading.depth <= 5;
-const toc = headings.filter(inContents);
+const { Content, headings: renderedHeadings, remarkPluginFrontmatter } = await render(localizedEntry);
+const headings: MarkdownHeading[] = renderedHeadings;
+const depths: number[] = remarkPluginFrontmatter.tocDepths ?? headings.map(({ depth }) => depth);
+const minDepth = depths.length ? Math.min(...depths) : 0;
+const maxDepth = depths.length ? Math.max(...depths) : 0;
 const otherLocale = availableLocales.find((language) => language !== locale);
 const translated = otherLocale
-  ? (await render(getLocalizedPostEntry(post, otherLocale))).headings.filter(inContents)
+  ? (await render(getLocalizedPostEntry(post, otherLocale))).headings
   : [];
 // Only pair sections by position when the two outlines agree.
-const matchingOutline = toc.length === translated.length &&
-  toc.every((heading: ArticleHeading, i: number) => heading.depth === translated[i].depth);
+const matchingOutline = headings.length === translated.length &&
+  headings.every((heading, i) => heading.depth === translated[i].depth);
+const toc = headings.map((heading, i) => ({
+  ...heading,
+  depth: depths[i],
+  translation: matchingOutline ? translated[i].slug : undefined,
+}));
 const { heroImage, heroAlt } = localizedEntry.data;
 ---
 
@@ -66,33 +69,86 @@ const { heroImage, heroAlt } = localizedEntry.data;
         )}
       </header>
 
-      <div class="article-layout">
-        {
-          toc.length > 0 && (
-            <aside class="article-toc" aria-labelledby="toc-title">
-              <h2 id="toc-title">{postsCopy.tocTitle}</h2>
-              <ol>
-                {toc.map((heading: ArticleHeading, i: number) => (
-                  <li class={`depth-${heading.depth}`}>
-                    <a href={`#${heading.slug}`} data-translation={matchingOutline ? translated[i].slug : undefined}>
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </aside>
-          )
-        }
+      {toc.length > 0 && (
+        <nav
+          class="article-toc"
+          aria-label={postsCopy.tocTitle}
+          style={`--depth-span: ${maxDepth - minDepth}`}
+        >
+          <details open>
+            <summary>{postsCopy.tocTitle}</summary>
+            <PostOutline sections={toc} baseDepth={minDepth} />
+          </details>
+        </nav>
+      )}
 
-        <div class="article-body" lang={localizedEntry.data.contentLocale}>
-          <Content />
-        </div>
+      <div class="article-body" lang={localizedEntry.data.contentLocale}>
+        <Content />
       </div>
     </article>
   </main>
 </BlogLayout>
 
 <script>
+  const outline = document.querySelector<HTMLDetailsElement>(".article-toc details");
+  if (outline) {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const list = outline.querySelector("ol")!;
+    const links = Array.from(list.querySelectorAll("a"));
+    const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let current: HTMLAnchorElement | undefined;
+
+    // Scroll only the outline. Start at a complete line rather than clipping
+    // the label at the top when a long list follows the reader.
+    const revealCurrent = () => {
+      if (!current || !outline.open) return;
+      const item = current.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (item.top >= box.top && item.bottom <= box.bottom) return;
+      const remaining = list.scrollHeight - list.scrollTop - box.height;
+      const start = Math.min(item.top - box.height / 2, box.top + remaining);
+      const first = links.findLast((link) => link.getBoundingClientRect().top <= start);
+      const offset = (first ?? links[0]).getBoundingClientRect().top - box.top;
+      list.scrollTop += Math.max(offset, item.bottom - box.bottom);
+    };
+
+    const updateCurrent = () => {
+      const top = parseFloat(getComputedStyle(headings[0] ?? outline).scrollMarginTop);
+      let index = headings.findLastIndex((heading) => heading && heading.getBoundingClientRect().top <= top + 1);
+      // The last few headings may never reach the header on a short page.
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        const target = links.findIndex((link) => link.hash === location.hash);
+        const heading = headings[target];
+        if (heading && heading.getBoundingClientRect().top >= top - 1) index = target;
+        else if (window.scrollY > 0) index = links.length - 1;
+      }
+      const next = links[Math.max(0, index)];
+      if (current === next) return;
+      current?.removeAttribute("aria-current");
+      current = next;
+      current.setAttribute("aria-current", "location");
+      revealCurrent();
+    };
+
+    outline.open = wide.matches;
+    wide.addEventListener("change", () => { outline.open = wide.matches; });
+    list.addEventListener("click", (event) => {
+      if (!wide.matches && event.target instanceof HTMLAnchorElement &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        outline.open = false;
+      }
+    });
+    updateCurrent();
+    window.addEventListener("scroll", updateCurrent, { passive: true });
+    window.addEventListener("hashchange", updateCurrent);
+    window.addEventListener("pageshow", updateCurrent);
+    const layoutObserver = new ResizeObserver(updateCurrent);
+    document.querySelectorAll("[data-site-header], .article-body").forEach((element) => {
+      layoutObserver.observe(element, { box: "border-box" });
+    });
+    new ResizeObserver(revealCurrent).observe(list);
+  }
+
   const languageLink = document.querySelector<HTMLAnchorElement>("[data-locale-toggle]");
   if (languageLink) {
     const sections = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-translation]"));
